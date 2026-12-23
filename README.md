@@ -1,27 +1,32 @@
 # Rana Campersite
 
-A simple, responsive landing page for Rana Campersite in Sembalun, Lombok. Visual direction: forest green, warm cream, and terracotta.
+Website satu layar dengan peta MapLibre 3D, informasi cuaca, pilihan penginapan, dan formulir inquiry WhatsApp.
 
-## Files
+## Konfigurasi awal
+- Nomor WhatsApp dan titik peta berada di `config.js`. Koordinat saat ini masih perkiraan; ganti dengan GPS lokasi yang sudah diverifikasi.
+- Harga cabin belum dicantumkan karena belum dikonfirmasi.
+- Cuaca memakai Open-Meteo.
+- Peta memakai MapLibre GL JS dan OpenFreeMap.
 
-- `index.html` — page structure and content
-- `styles.css` — responsive layout and visual identity
-- `app.js` — mobile navigation, date inputs, and WhatsApp inquiry form
+## Sinkronisasi kalender iCal
+1. Di GitHub, buka **Settings → Secrets and variables → Actions**.
+2. Tambahkan secret `ICAL_CABIN`, `ICAL_KECIL`, dan `ICAL_BESAR`. Isi dengan URL iCal dari kanal pemesanan yang menyediakan tautan ekspor kalender. Jika lebih dari satu URL untuk tipe yang sama, pisahkan dengan spasi.
+3. Buka **Actions → Sinkron kalender → Run workflow** untuk uji awal.
+4. Workflow juga berjalan setiap jam dan ketika `manual.json` berubah.
 
-## Before publishing
+## Pesanan manual
+Tambahkan rentang tanggal ke `manual.json`, misalnya:
+```json
+{"cabin":[["2026-12-30","2027-01-02"]],"kecil":[],"besar":[]}
+```
+Tanggal kedua adalah tanggal check-out (tidak dihitung sebagai malam terisi). Setelah commit, workflow memperbarui `availability.js`.
 
-1. Open `app.js` and replace `628XXXXXXXXXX` with the official WhatsApp number (country code, digits only).
-2. Replace the sample Unsplash photos in `styles.css` with your own Rana Campersite photos when available.
-3. Verify the map search link and all accommodation information.
-4. Cabin prices and live availability are intentionally not stated until confirmed.
+## Batasan penting
+- Pemeriksaan ketersediaan di website bersifat informatif; bukan sistem reservasi real-time atau penguncian unit. Konfirmasi akhir tetap melalui WhatsApp.
+- Sinkronisasi hanya bekerja jika OTA menyediakan URL iCal yang dapat diakses. Ini bukan integrasi API resmi Traveloka/Agoda dan tidak otomatis menutup kalender di OTA.
+- Sinkronisasi berjalan kira-kira setiap jam; perubahan dapat terlambat.
+- Parser iCal ini membaca tanggal DTSTART/DTEND dasar. Kalender dengan aturan pengulangan kompleks/timezone khusus perlu diuji sebelum dipakai operasional.
+- Jangan menaruh URL iCal di file publik; simpan hanya di GitHub Actions Secrets.
 
-## Publish with GitHub Pages
-
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. Wait for GitHub Pages to publish and open the generated site URL.
-
-## Current scope
-
-This is a static starter website. The booking form sends an inquiry to WhatsApp; it does not check or reserve live inventory. There is no payment processing, booking database, or Traveloka synchronization yet.
+## GitHub Pages
+Pilih **Settings → Pages → Deploy from a branch → main → /(root)**.
