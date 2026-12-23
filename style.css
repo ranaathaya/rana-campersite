@@ -186,3 +186,29 @@ figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
   #lang{min-width:34px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v9: rapi dan lega */
+#weather{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+#weather>span.now{grid-column:1/-1;border:0;border-bottom:1px solid var(--line)}
+#weather>span.now b{font-size:28px}#weather>span.now+span{border-left:0}#weather>span:only-child{grid-column:1/-1}
+#map:not(.maplibregl-map){display:grid;place-content:start center;padding:88px 20px;text-align:center}
+@media(max-width:720px){header{touch-action:none}}
+:root{--bg:#0f1a14;--surface:#17251c;--raise:#22352a;--line:#ffffff14;--panel:420px;--pad:24px;--r:14px;--r-lg:24px}
+h1{font-size:40px;letter-spacing:-.01em}h3{margin:28px 0 8px;font-size:21px}
+.intro{text-align:left}.intro p{margin:6px 0 0;font-size:13px;letter-spacing:.04em}
+.arch,.arch:hover:not(:disabled){height:clamp(210px,34vh,340px);border-radius:18px}
+.wx{display:block;margin-top:20px;padding:4px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;text-align:center}
+.wx:hover{border-color:var(--gold)}.wx #weather{margin:0;border:0}.wx em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
+.links.dekat{margin-top:0}.dekat a b{font-weight:600;font-size:13px}.dekat a span{white-space:nowrap;color:var(--gold)}
+#tools{border-radius:99px;background:#0f1a14e6;backdrop-filter:blur(10px)}#tools button{border-radius:99px}
+nav{padding:8px 8px 10px}
+@media(max-width:720px){
+  :root{--gap:0px;--pad:18px;--sheet:62%}
+  #panel{border-radius:24px 24px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  #tools{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px))}
+  #narasi{right:10px;top:68px}
+  h1{font-size:30px}
+  .arch,.arch:hover:not(:disabled){height:150px}
+  .big .arch,.big .arch:hover:not(:disabled){height:300px}
+  .main,.main:hover:not(:disabled){margin-top:12px}
+}

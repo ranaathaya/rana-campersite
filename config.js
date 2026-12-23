@@ -3,7 +3,7 @@ window.CONFIG={
   lokasi:[116.5233636,-8.363107], // [bujur, lintang] dari Google Maps (JGPF+P9J, Sembalun Lawang)
   video:"7721475414593391873", // ID video TikTok (angka di ujung link videonya)
   galeri:[
-    {file:"luar.jpg",judul:"Pulang ke kabin kayu",cerita:"Rana Campersite, Sembalun Lawang. Tempat alam terasa seperti rumah.",judul_en:"Come home to the cabin",cerita_en:"Rana Campersite, Sembalun Lawang. Where nature feels like home."},
+    {file:"luar.jpg",judul:"Where nature feels like home",cerita:"Rana Campersite, Sembalun Lawang.",judul_en:"Where nature feels like home",cerita_en:"Rana Campersite, Sembalun Lawang."},
     {file:"pintu.jpg",judul:"Buka pintunya",cerita:"Di balik pintu geser, atap kayu melengkung tinggi.",judul_en:"Open the door",cerita_en:"Behind the sliding door, a curved wooden roof rises high."},
     {file:"kamar.jpg",judul:"Tidur di bawah lengkung kayu",cerita:"Kasur besar, sofa santai, dan lampu hangat di samping tempat tidur.",judul_en:"Sleep under curved timber",cerita_en:"A large bed, a lounge sofa, and a warm lamp by your side."},
     {file:"twin.jpg",judul:"Berdua atau bersama teman",cerita:"Pilihan dua tempat tidur. Tanyakan susunan kamar saat memesan.",judul_en:"For two, or with friends",cerita_en:"Twin beds available. Ask about the room setup when you book."},

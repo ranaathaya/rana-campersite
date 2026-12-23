@@ -13,9 +13,10 @@ const clash=(k,a,b)=>{for(let d=new Date(a+"T12:00");iso(d)<b;d.setDate(d.getDat
 const tgl=s=>s?new Date(s+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"}):T("belum dipilih","not selected");
 const options=()=>Object.entries(C.kamar).map(([k,r])=>`<option value="${k}" ${k===S.room?"selected":""}>${L(r,"nama")}</option>`).join("");
 const status=()=>A.updated?T("Diperbarui ","Updated ")+new Date(A.updated).toLocaleString(loc()):T("Kalender belum tersambung. Ketersediaan dikonfirmasi lewat WhatsApp.","Calendar not connected yet. We confirm availability on WhatsApp.");
-let ramalan,gagal=false;
+let ramalan,kini,gagal=false;
 const cuaca=()=>{if(!ramalan)return`<span>${gagal?T("Cuaca belum bisa dimuat","Weather unavailable"):T("Memuat cuaca Sembalun","Loading Sembalun weather")}</span>`;
- const d=ramalan;return d.time.map((t,i)=>`<span>${[T("Hari ini","Today"),T("Besok","Tomorrow"),T("Lusa","In 2 days")][i]}<b>${Math.round(d.temperature_2m_min[i])}-${Math.round(d.temperature_2m_max[i])}°C</b>${T("Hujan","Rain")} ${d.precipitation_probability_max[i]??"-"}%</span>`).join("")};
+ const d=ramalan;return (kini==null?"":`<span class="now">${T("Sekarang di Sembalun","Now in Sembalun")}<b>${Math.round(kini)}°C</b></span>`)+d.time.map((t,i)=>`<span>${[T("Hari ini","Today"),T("Besok","Tomorrow"),T("Lusa","In 2 days")][i]}<b>${Math.round(d.temperature_2m_min[i])}-${Math.round(d.temperature_2m_max[i])}°C</b>${T("Hujan","Rain")} ${d.precipitation_probability_max[i]??"-"}%</span>`).join("")};
+const urlCuaca=()=>`https://weather.com/${T("id-ID","en-GB")}/weather/tenday/l/${C.lokasi[1].toFixed(3)},${C.lokasi[0].toFixed(3)}`;
 const rp=n=>"Rp"+n.toLocaleString(T("id-ID","en-US"));
 const jumlah=v=>Math.max(0,parseInt(v)||0);
 const pesananTambah=()=>Object.entries(C.tambahan).map(([k,t])=>({...t,n:jumlah(S.extra[k])})).filter(t=>t.n);
@@ -42,16 +43,12 @@ const video=()=>C.video?`<div class="video"><button data-video aria-label="${T("
 function jarak([lat,lon]){const k=Math.PI/180,[x,y]=C.lokasi,h=Math.sin((lat-y)*k/2)**2+Math.cos(y*k)*Math.cos(lat*k)*Math.sin((lon-x)*k/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 const views={
  home:()=>`<button class="arch" data-foto="0" aria-label="${T("Lihat galeri foto","Open photo gallery")}"><img src="luar.jpg" alt="${T("Kabin kayu Rana beratap lengkung","Rana wooden cabin with a curved roof")}"></button>
- <div class="intro"><h1>${T("Pulang ke kabin kayu","Come home to the cabin")}</h1><p>${T("Tempat alam terasa seperti rumah, di Sembalun Lawang.","Where nature feels like home, in Sembalun Lawang.")}</p></div>
+ <div class="intro"><h1 lang="en">Where nature feels like home</h1><p>Sembalun Lawang, Lombok</p></div>
  <button class="main" data-go="cal">${T("Cek ketersediaan","Check availability")}</button>
- <div id="weather">${cuaca()}</div>
- <div class="strip">${[2,1,4,7].map(thumb).join("")}</div>
- <h3>${T("Jarak dari Rana","Distance from Rana")}</h3><ul class="price">
-  <li><b>${T("Bandara Lombok","Lombok Airport")}</b><span>80–90 km</span><small>${T("Sekitar 2,5 sampai 3 jam berkendara.","About 2.5 to 3 hours by car.")}</small></li>
-  ${C.dekat.map(p=>{const m=jarak(p.titik);return`<li><b>${L(p,"nama")}</b><span>± ${m<1?Math.round(m*10)*100+" m":m.toLocaleString(loc(),{maximumFractionDigits:1})+" km"}</span><small><a href="https://www.google.com/maps/dir/?api=1&origin=${C.lokasi[1]},${C.lokasi[0]}&destination=${p.titik}" target="_blank" rel="noopener">${T("Lihat rute jalan","See the road route")}</a></small></li>`}).join("")}</ul>
- <p class="note">${T("Jarak ke pos dan gerbang dihitung garis lurus. Lewat jalan bisa lebih jauh.","Distances to the trek post and trailheads are straight-line. By road can be longer.")}</p>
- <h3>${T("Cara reservasi","How to book")}</h3><ol class="steps"><li><b>${T("Pilih paket","Choose a package")}</b>${T("Cabin, campervan, atau camping.","Cabin, campervan, or camping.")}</li><li><b>${T("Hubungi kami","Contact us")}</b>${T("Pemesanan dilayani lewat WhatsApp 081973207871.","Bookings are handled on WhatsApp +62 819-7320-7871.")}</li><li><b>${T("Cek ketersediaan","Check availability")}</b>${T("Tentukan tanggal menginap.","Pick the dates of your stay.")}</li><li><b>${T("Konfirmasi dan bayar","Confirm and pay")}</b>${T("Bayar DP untuk mengunci reservasi.","Pay a deposit to secure your booking.")}</li></ol>`,
- rooms:()=>`<h2>${T("Pilih penginapan","Choose your stay")}</h2><p class="note">${T("Harga per malam.","Prices are per night.")}</p>${Object.entries(C.kamar).map(kartu).join("")}
+ <a class="wx" href="${urlCuaca()}" target="_blank" rel="noopener"><div id="weather">${cuaca()}</div><em>${T("Cek di Weather.com","Check on Weather.com")} ↗</em></a>
+ <h3>${T("Sekitar Rana","Nearby")}</h3><div class="links dekat">${C.dekat.map(p=>{const m=jarak(p.titik);return link(`https://www.google.com/maps/dir/?api=1&origin=${C.lokasi[1]},${C.lokasi[0]}&destination=${p.titik}`,L(p,"nama"),m<1?Math.round(m*10)*100+" m":m.toLocaleString(loc(),{maximumFractionDigits:1})+" km")}).join("")}</div>
+ <p class="note">${T("Jarak garis lurus. Bandara Lombok ± 2,5–3 jam.","Straight-line distance. Lombok Airport about 2.5–3 hours.")}</p>`,
+ rooms:()=>`<h2>${T("Pilih penginapan","Choose your stay")}</h2><p class="note">${T("Per malam","Per night")}</p>${Object.entries(C.kamar).map(kartu).join("")}
  <h3>${T("Tambahan","Add-ons")}</h3><ul class="price">${Object.values(C.tambahan).map(t=>`<li><b>${L(t,"nama")}</b><span>${rp(t.harga)}</span><small>${L(t,"satuan")[0].toUpperCase()+L(t,"satuan").slice(1)}. ${L(t,"isi")}</small></li>`).join("")}</ul>`,
  media:()=>`<h2>${T("Galeri","Gallery")}</h2>${video()}<div class="grid">${C.galeri.map((_,i)=>thumb(i)).join("")}</div>
  <div class="links">${link("https://instagram.com/ranacampersite","Instagram","@ranacampersite")}${link("https://www.tiktok.com/@ranacampersite","TikTok","@ranacampersite")}</div>`,
@@ -61,7 +58,7 @@ const views={
  cal:()=>{const m=S.month,y=m.getFullYear(),n=m.getMonth();let cells=T("MSSRKJS","SMTWTFS").split("").map(x=>`<small>${x}</small>`).join("")+"<i></i>".repeat(m.getDay());
   for(let i=1;i<=new Date(y,n+1,0).getDate();i++){const d=iso(new Date(y,n,i,12)),f=full(S.room,d),checkoutOk=S.in&&!S.out&&d>S.in&&!clash(S.room,S.in,d);
    cells+=`<button data-day="${d}" class="${f?"full":""} ${d===S.in||d===S.out||(d>S.in&&d<S.out)?"pick":""}" ${d<today||(f&&!checkoutOk)?"disabled":""}>${i}</button>`}
-  return `<h2>${T("Pilih tanggal","Choose dates")}</h2><select id="room" aria-label="${T("Jenis kamar","Stay type")}">${options()}</select><div class="month"><button data-month="-1" aria-label="${T("Bulan sebelumnya","Previous month")}">${T("Mundur","Previous")}</button><b>${m.toLocaleDateString(loc(),{month:"long",year:"numeric"})}</b><button data-month="1" aria-label="${T("Bulan berikutnya","Next month")}">${T("Maju","Next")}</button></div><div class="cal">${cells}</div>${stay()}<p class="note">${A.updated?T("Tanggal yang dicoret sudah penuh. ","Crossed-out dates are full. "):""}${status()}</p>${S.out?'<button class="main" data-go="book">'+T("Lanjut pesan","Continue to booking")+'</button>':""}`},
+  return `<h2>${T("Pilih tanggal","Choose dates")}</h2><select id="room" aria-label="${T("Jenis kamar","Stay type")}">${options()}</select><div class="month"><button data-month="-1" aria-label="${T("Bulan sebelumnya","Previous month")}">${T("Mundur","Previous")}</button><b>${m.toLocaleDateString(loc(),{month:"long",year:"numeric"})}</b><button data-month="1" aria-label="${T("Bulan berikutnya","Next month")}">${T("Maju","Next")}</button></div><div class="cal">${cells}</div>${stay()}<p class="note">${A.updated?T("Tanggal yang dicoret sudah penuh. ","Crossed-out dates are full. "):""}${status()}</p>${S.out?estimasi():""}${S.out?'<button class="main" data-go="book">'+T("Lanjut pesan","Continue to booking")+'</button>':""}`},
  book:()=>`<h2>${T("Kirim pesanan","Send booking")}</h2><label>${T("Jenis kamar","Stay type")}<select id="room">${options()}</select></label>${stay()}<button data-go="cal">${T("Ubah tanggal","Change dates")}</button><label>${T("Nama lengkap","Full name")}<input id="name" autocomplete="name" value="${esc(S.name)}"></label><label>${T("Jumlah tamu","Guests")}<input id="guests" type="number" min="1" value="${esc(S.guests)}"></label><h3>${T("Tambahan","Add-ons")}</h3>${Object.entries(C.tambahan).map(([k,t])=>`<label class="qty"><span>${L(t,"nama")}<small>${rp(t.harga)} ${L(t,"satuan")}</small></span><input type="number" min="0" inputmode="numeric" data-extra="${k}" value="${jumlah(S.extra[k])}"></label>`).join("")}<p class="note">${T("Sarapan dipesan paling lambat H-1, paket grill H-2.","Order breakfast at least 1 day ahead, the grill package 2 days ahead.")}</p><div id="total">${estimasi()}</div><button class="main" id="send">${T("Kirim lewat WhatsApp","Send via WhatsApp")}</button><p id="msg" role="alert"></p>`
 };
 let shown;
@@ -79,6 +76,7 @@ $("#panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!
  if(d.month){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+ +d.month,1);render()}
  if(d.day){if(!S.in||S.out||d.day<=S.in||clash(S.room,S.in,d.day)){if(full(S.room,d.day))return;S.in=d.day;S.out=""}else S.out=d.day;render()}
  if(t.id==="send"){if(!S.name.trim()||!S.out){$("#msg").textContent=T("Isi nama dan pilih tanggal masuk serta keluar dulu.","Enter your name and choose check-in and check-out dates first.");return}
+  const muat=C.kamar[S.room].muat;if(muat&&jumlah(S.guests)>muat){$("#msg").textContent=T(`Maksimal ${muat} tamu untuk paket ini.`,`This package fits up to ${muat} guests.`);return}
   const tambah=pesananTambah().map(t=>`${L(t,"nama")} × ${t.n}`).join(", ");
   const nama=L(C.kamar[S.room],"nama"),total=rp(hitung().total);
   const text=T(`Halo Rana Campersite, saya ${S.name}. Mau pesan ${nama}, masuk ${tgl(S.in)}, keluar ${tgl(S.out)}, ${S.guests} tamu.${tambah?` Tambahan: ${tambah}.`:""} Perkiraan total ${total}. Apakah tersedia?`,
@@ -86,6 +84,10 @@ $("#panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!
   window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`,"_blank","noopener")}
 });
 $("#panel").addEventListener("input",e=>{const t=e.target;if(t.id==="name")S.name=t.value;if(t.id==="guests")S.guests=t.value;if(t.dataset.extra)S.extra[t.dataset.extra]=t.value;if(t.id==="guests"||t.dataset.extra)$("#total").innerHTML=estimasi();if(t.id==="room"){S.room=t.value;S.in=S.out="";render()}});
+// geser judul panel ke atas/bawah untuk memperbesar/mengecilkan (HP)
+let y0=null;const hd=$("#panel header");
+hd.onpointerdown=e=>y0=e.clientY;
+hd.onpointerup=e=>{if(y0===null||innerWidth>720)return;const dy=e.clientY-y0;y0=null;if(Math.abs(dy)>40&&(dy<0)!==$("#panel").classList.contains("big"))$("#size").click()};
 // galeri layar penuh
 let ke=0,asal;
 function galeri(){const n=C.galeri.length;ke=(ke+n)%n;const g=C.galeri[ke],img=$("#foto");img.src=g.file;img.alt=L(g,"judul");$("#judul").textContent=L(g,"judul");$("#cerita").textContent=L(g,"cerita");$("#urut").textContent=`${ke+1} / ${n}`}
@@ -97,8 +99,8 @@ $("#close").onclick=tutup;$("#prev").onclick=()=>geser(-1);$("#next").onclick=()
 $("#modal").onclick=e=>{if(e.target.id==="modal")tutup()};
 let sentuh;$("#foto").onpointerdown=e=>sentuh=e.clientX;$("#foto").onpointerup=e=>{if(Math.abs(e.clientX-sentuh)>40)geser(e.clientX<sentuh?1:-1)};
 addEventListener("keydown",e=>{if($("#modal").hidden)return;if(e.key==="Escape")tutup();if(e.key==="ArrowLeft")geser(-1);if(e.key==="ArrowRight")geser(1)});addEventListener("hashchange",tutup);
-fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lokasi[1]}&longitude=${C.lokasi[0]}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3`)
- .then(r=>r.json()).then(({daily:d})=>{ramalan=d}).catch(()=>{gagal=true}).finally(()=>{const w=$("#weather");if(w)w.innerHTML=cuaca()});
+fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lokasi[1]}&longitude=${C.lokasi[0]}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&current=temperature_2m&timezone=auto&forecast_days=3`)
+ .then(r=>r.json()).then(({daily:d,current:c})=>{ramalan=d;kini=c?.temperature_2m}).catch(()=>{gagal=true}).finally(()=>{const w=$("#weather");if(w)w.innerHTML=cuaca()});
 
 // Peta 3D: OpenFreeMap (peta) + Terrain Tiles AWS (ketinggian), tanpa API key
 let flat=false,dusk=false,jeda=[],adeganKe=-1;
@@ -135,6 +137,7 @@ if(window.maplibregl){
   pin.onclick=dekat;
   new maplibregl.Marker({element:pin,anchor:"bottom",offset:[0,-10]}).setLngLat(C.lokasi).addTo(map);
   home();
+  const jam=(new Date().getUTCHours()+8)%24;if(jam>=17||jam<6)$("#dusk").click();
  });
  $("#dusk").onclick=()=>{dusk=!dusk;label();
   map.setSky({"sky-color":dusk?"#2b3566":"#8ec5ea","horizon-color":dusk?"#ff9d5c":"#eaf4f8","fog-color":dusk?"#c9785a":"#dfe9ec","sky-horizon-blend":.6,"horizon-fog-blend":.5});
