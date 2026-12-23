@@ -3,14 +3,14 @@ window.CONFIG={
   lokasi:[116.5233636,-8.363107], // [bujur, lintang] dari Google Maps (JGPF+P9J, Sembalun Lawang)
   video:"7721475414593391873", // ID video TikTok (angka di ujung link videonya)
   galeri:[
-    {file:"luar.jpg",judul:"Where nature feels like home",cerita:"Rana Campersite, Sembalun Lawang.",judul_en:"Where nature feels like home",cerita_en:"Rana Campersite, Sembalun Lawang."},
-    {file:"pintu.jpg",judul:"Buka pintunya",cerita:"Di balik pintu geser, atap kayu melengkung tinggi.",judul_en:"Open the door",cerita_en:"Behind the sliding door, a curved wooden roof rises high."},
-    {file:"kamar.jpg",judul:"Tidur di bawah lengkung kayu",cerita:"Kasur besar, sofa santai, dan lampu hangat di samping tempat tidur.",judul_en:"Sleep under curved timber",cerita_en:"A large bed, a lounge sofa, and a warm lamp by your side."},
-    {file:"twin.jpg",judul:"Berdua atau bersama teman",cerita:"Pilihan dua tempat tidur. Tanyakan susunan kamar saat memesan.",judul_en:"For two, or with friends",cerita_en:"Twin beds available. Ask about the room setup when you book."},
-    {file:"teh.jpg",judul:"Seduh yang hangat",cerita:"Ketel, teh, gula, dan air mineral sudah disiapkan.",judul_en:"Brew something warm",cerita_en:"Kettle, tea, sugar, and mineral water are ready for you."},
-    {file:"mandi.jpg",judul:"Kamar mandi di dalam",cerita:"Shower dan toilet duduk di dalam kabin.",judul_en:"Private bathroom inside",cerita_en:"Shower and sit-down toilet inside the cabin."},
-    {file:"jendela.jpg",judul:"Pagi dari balik tirai",cerita:"Bangun dan lihat bukit hijau tepat di depan pintu.",judul_en:"Morning behind the curtains",cerita_en:"Wake up to green hills right outside the door."},
-    {file:"senja.jpg",judul:"Sore bersama bulan",cerita:"Lampu teras menyala, gunung berdiri di kejauhan.",judul_en:"Evening with the moon",cerita_en:"Porch lights on, the mountain standing in the distance."}
+    {file:"luar.jpg",judul:"Cabin",judul_en:"Cabin",cerita:""},
+    {file:"pintu.jpg",judul:"Pintu masuk",judul_en:"Entrance",cerita:""},
+    {file:"kamar.jpg",judul:"Kamar tidur",judul_en:"Bedroom",cerita:""},
+    {file:"twin.jpg",judul:"Tempat tidur",judul_en:"Beds",cerita:""},
+    {file:"teh.jpg",judul:"Teh dan air minum",judul_en:"Tea and water",cerita:""},
+    {file:"mandi.jpg",judul:"Kamar mandi",judul_en:"Bathroom",cerita:""},
+    {file:"jendela.jpg",judul:"Jendela",judul_en:"Window",cerita:""},
+    {file:"senja.jpg",judul:"Senja",judul_en:"Dusk",cerita:""}
   ],
   // Harga dalam rupiah per malam (dari highlight Pricelist Instagram)
   htm:40000, // tiket masuk per orang per malam; sudah termasuk di paket kemah

@@ -188,6 +188,16 @@ figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* v9: rapi dan lega */
+#modal{background:radial-gradient(circle at 50% 42%,#1f3a29d9,#07110bf2 75%);backdrop-filter:blur(6px);overflow:hidden}
+#modal figure{width:100%}
+#panggung{--w:min(280px,62vw,40vh);position:relative;width:100%;height:calc(var(--w)*1.4);perspective:1100px;touch-action:none;cursor:grab;user-select:none}
+#ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translateZ(calc(var(--w)*-1.35)) rotateX(-4deg) rotateY(var(--putar,0deg));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.seret #ring{transition:none}
+.kartu{position:absolute;width:var(--w);height:calc(var(--w)*1.25);left:calc(var(--w)/-2);top:calc(var(--w)*-.625);transform:rotateY(var(--a)) translateZ(calc(var(--w)*1.35));backface-visibility:hidden}
+.kartu img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;border:3px solid var(--line);filter:brightness(.45);transition:filter .5s,border-color .5s;box-shadow:0 30px 50px #000a}
+.kartu.depan img{filter:none;border-color:var(--gold)}
+#modal:not([hidden]) .kartu img{animation:muncul .8s calc(var(--n)*60ms) backwards cubic-bezier(.2,.8,.2,1)}
+@keyframes muncul{from{opacity:0;transform:translateY(90px) scale(.6)}}
 .ubah{display:block;width:100%;margin:10px 0 4px;background:none;border:1px solid var(--line);color:var(--gold)}
 #body .stay+.note,#body .stay+.main{margin-top:12px}
 nav button{white-space:nowrap}
@@ -215,3 +225,11 @@ nav{padding:8px 8px 10px}
   .big .arch,.big .arch:hover:not(:disabled){height:300px}
   .main,.main:hover:not(:disabled){margin-top:12px}
 }
+#modal figcaption,#modal .ctrl{position:relative;z-index:1}#judul{color:var(--text)}
+#cerita:empty{display:none}#judul{font:600 18px var(--sans)}
+/* foto melayang di atas pin */
+.orbit{width:0;height:120px;perspective:900px;z-index:1;touch-action:none}
+.orbit[hidden]{display:none}
+.putaran{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:translateZ(-142px) rotateX(-4deg) rotateY(var(--putar,0deg))}
+.orbit button,.orbit button:hover:not(:disabled){position:absolute;left:-45px;top:0;width:90px;height:112px;min-height:0;padding:0;border-radius:10px;background:none;transform:rotateY(var(--a)) translateZ(142px);backface-visibility:hidden;transition:none}
+.orbit img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;border:2px solid #fff;box-shadow:0 10px 20px #0008}

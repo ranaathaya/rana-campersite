@@ -90,14 +90,23 @@ hd.onpointerdown=e=>y0=e.clientY;
 hd.onpointerup=e=>{if(y0===null||innerWidth>720)return;const dy=e.clientY-y0;y0=null;if(Math.abs(dy)>40&&(dy<0)!==$("#panel").classList.contains("big"))$("#size").click()};
 // galeri layar penuh
 let ke=0,asal;
-function galeri(){const n=C.galeri.length;ke=(ke+n)%n;const g=C.galeri[ke],img=$("#foto");img.src=g.file;img.alt=L(g,"judul");$("#judul").textContent=L(g,"judul");$("#cerita").textContent=L(g,"cerita");$("#urut").textContent=`${ke+1} / ${n}`}
+const ring=$("#ring"),SUDUT=360/C.galeri.length;
+ring.innerHTML=C.galeri.map((g,i)=>`<div class="kartu" data-i="${i}" style="--a:${i*SUDUT}deg;--n:${i}"><img src="${g.file}" alt="" draggable="false"></div>`).join("");
+const putar=(tambah=0)=>ring.style.setProperty("--putar",`${-ke*SUDUT+tambah}deg`);
+function galeri(){const n=C.galeri.length,i=((ke%n)+n)%n,g=C.galeri[i];putar();[...ring.children].forEach((k,j)=>{k.classList.toggle("depan",j===i);k.firstChild.alt=j===i?L(g,"judul"):""});$("#judul").textContent=L(g,"judul");$("#cerita").textContent=L(g,"cerita");$("#urut").textContent=`${i+1} / ${n}`}
 function buka(i=0){if($(".video iframe"))render(); // hentikan video di belakang galeri
  if($("#modal").hidden)asal=document.activeElement;ke=i;galeri();$("#modal").hidden=false;$("#panel").inert=$("#tools").inert=true;$("#close").focus()}
 const tutup=()=>{if($("#modal").hidden)return;$("#modal").hidden=true;$("#panel").inert=$("#tools").inert=false;asal?.focus()};
 const geser=n=>{ke+=n;galeri()};
 $("#close").onclick=tutup;$("#prev").onclick=()=>geser(-1);$("#next").onclick=()=>geser(1);
 $("#modal").onclick=e=>{if(e.target.id==="modal")tutup()};
-let sentuh;$("#foto").onpointerdown=e=>sentuh=e.clientX;$("#foto").onpointerup=e=>{if(Math.abs(e.clientX-sentuh)>40)geser(e.clientX<sentuh?1:-1)};
+// seret untuk memutar, ketuk foto samping untuk membawanya ke depan
+const pg=$("#panggung");let x0=null,kena;
+pg.onpointerdown=e=>{x0=e.clientX;kena=e.target.closest(".kartu");pg.setPointerCapture(e.pointerId);pg.classList.add("seret")};
+pg.onpointermove=e=>{if(x0!==null)putar((e.clientX-x0)*.3)};
+pg.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,n=C.galeri.length;x0=null;pg.classList.remove("seret");
+ if(Math.abs(dx)>8)ke-=Math.round(dx*.3/SUDUT)||Math.sign(dx);else if(kena){let d=(((+kena.dataset.i-ke)%n)+n)%n;if(d>n/2)d-=n;ke+=d}galeri()};
+pg.onpointercancel=()=>{x0=null;pg.classList.remove("seret");galeri()};
 addEventListener("keydown",e=>{if($("#modal").hidden)return;if(e.key==="Escape")tutup();if(e.key==="ArrowLeft")geser(-1);if(e.key==="ArrowRight")geser(1)});addEventListener("hashchange",tutup);
 fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lokasi[1]}&longitude=${C.lokasi[0]}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&current=temperature_2m&timezone=auto&forecast_days=3`)
  .then(r=>r.json()).then(({daily:d,current:c})=>{ramalan=d;kini=c?.temperature_2m}).catch(()=>{gagal=true}).finally(()=>{const w=$("#weather");if(w)w.innerHTML=cuaca()});
@@ -133,7 +142,21 @@ if(window.maplibregl){
   const pin=document.createElement("button");pin.type="button";pin.className="pin";
   pin.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 5 3.500 11 3 22h6v-6h6v6h6C20.500 11 17 5 12 2Z"/></svg><span>Rana Campersite</span>`;
   pin.setAttribute("aria-label",T("Rana Campersite, lihat dari dekat","Rana Campersite, see it up close"));
-  const dekat=()=>{map.stop();map.once("moveend",()=>buka(0));map.flyTo({center:C.lokasi,zoom:18,pitch:65,bearing:-30,padding:pad(),duration:3500,essential:true})};
+  // foto melingkar 3D di atas titik Rana
+  const orbit=document.createElement("div");orbit.className="orbit";orbit.hidden=true;
+  orbit.innerHTML=`<div class="putaran">${C.galeri.map((g,i)=>`<button type="button" data-i="${i}" style="--a:${i*SUDUT}deg" aria-label="${L(g,"judul")}"><img src="${g.file}" alt="" draggable="false"></button>`).join("")}</div>`;
+  const cincin=orbit.firstChild;let sdt=0,awalX=null,asalSdt,geserJauh=0,bingkai;
+  const jalan=()=>{if(awalX===null&&!matchMedia("(prefers-reduced-motion:reduce)").matches)sdt+=.15;cincin.style.setProperty("--putar",sdt+"deg");bingkai=requestAnimationFrame(jalan)};
+  ["mousedown","touchstart","dblclick","wheel"].forEach(x=>orbit.addEventListener(x,e=>e.stopPropagation()));
+  orbit.onpointerdown=e=>{e.stopPropagation();awalX=e.clientX;asalSdt=sdt;geserJauh=0};
+  addEventListener("pointermove",e=>{if(awalX===null)return;geserJauh=Math.max(geserJauh,Math.abs(e.clientX-awalX));sdt=asalSdt+(e.clientX-awalX)*.5});
+  addEventListener("pointerup",()=>awalX=null);addEventListener("pointercancel",()=>awalX=null);
+  orbit.onclick=e=>{e.stopPropagation();const f=e.target.closest("button");if(f&&geserJauh<8)buka(+f.dataset.i)};
+  new maplibregl.Marker({element:orbit,anchor:"bottom",offset:[0,-80]}).setLngLat(C.lokasi).addTo(map);
+  const dekat=()=>{cancelAnimationFrame(bingkai);
+   if(!orbit.hidden){orbit.hidden=true;return}
+   if(innerWidth<=720&&$("#panel").classList.contains("big"))$("#size").click();
+   orbit.hidden=false;jalan();map.stop();map.flyTo({center:C.lokasi,zoom:17,pitch:60,bearing:-30,padding:pad(),offset:[0,130],duration:1800,essential:true})};
   pin.onclick=dekat;
   new maplibregl.Marker({element:pin,anchor:"bottom",offset:[0,-10]}).setLngLat(C.lokasi).addTo(map);
   home();
