@@ -15,12 +15,12 @@ let ulasanKe=0;
 const views={
  promo:()=>{const p=C.promo.filter(x=>!x.sampai||x.sampai>=today).slice(0,2);return `<h2>Promo</h2>`+(p.length?p.map(x=>`<div class="card"><b>${esc(x.judul)}</b><p>${esc(x.isi)}</p><small>${x.sampai?"Berlaku sampai "+tgl(x.sampai):""}</small></div>`).join(""):`<div class="card">Belum ada promo saat ini.</div>`)+`<button class="main" data-go="cal">Cek tanggal</button>`},
  ulas:()=>{const u=C.ulasan[ulasanKe%(C.ulasan.length||1)];return `<h2>Ulasan tamu</h2><div class="card">${u?`<b>${esc(u.nama)}</b>, ${u.bintang} dari 5<p>${esc(u.isi.slice(0,220))}</p>${C.ulasan.length>1?'<button id="lain">Ulasan lain</button>':""}`:"Belum ada ulasan. Jadilah yang pertama."}</div><select id="rate" aria-label="Nilai">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} dari 5</option>`).join("")}</select><textarea id="review" rows="2" placeholder="Ceritakan pengalamanmu"></textarea><button class="main" id="kirimUlasan">Kirim ulasan lewat WhatsApp</button>`},
- home:()=>`<img class="hero" src="foto.jpg" alt="Rana Campersite" onerror="this.remove()"><h1>Bermalam di Sembalun, dekat Rinjani</h1><p>Cabin dan tenda di Sembalun Lawang, Lombok Timur.</p><div id="weather">${cuaca}</div><button class="main" data-go="cal">Cek tanggal kosong</button>`,
+ home:()=>`<img class="hero" src="luar.jpg" alt="Rana Campersite" onerror="this.remove()"><h1>Bermalam di Sembalun, dekat Rinjani</h1><p>Cabin dan tenda di Sembalun Lawang, Lombok Timur.</p><div id="weather">${cuaca}</div><button class="main" data-go="cal">Cek tanggal kosong</button>`,
  rooms:()=>`<h2>Pilih penginapan</h2>`+Object.entries(C.kamar).map(([k,r])=>`<button class="room" data-room="${k}"><b>${r.nama}</b><span>${r.harga}</span></button>`).join(""),
  cal:()=>{const m=S.month,y=m.getFullYear(),n=m.getMonth();let cells="MSSRKJS".split("").map(x=>`<small>${x}</small>`).join("")+"<i></i>".repeat(m.getDay());
   for(let i=1;i<=new Date(y,n+1,0).getDate();i++){const d=iso(new Date(y,n,i,12)),f=full(S.room,d),checkoutOk=S.in&&!S.out&&d>S.in&&!clash(S.room,S.in,d);
    cells+=`<button data-day="${d}" class="${f?"full":""} ${d===S.in||d===S.out||(d>S.in&&d<S.out)?"pick":""}" ${d<today||(f&&!checkoutOk)?"disabled":""}>${i}</button>`}
-  return `<select id="room" aria-label="Jenis kamar">${options()}</select><div class="row"><button data-month="-1" aria-label="Bulan sebelumnya">Mundur</button><b>${m.toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</b><button data-month="1" aria-label="Bulan berikutnya">Maju</button></div><div class="cal">${cells}</div><p><small>Masuk: ${tgl(S.in)}. Keluar: ${tgl(S.out)}.<br>${A.updated?"Merah berarti penuh. ":""}${status()}</small></p>${S.out?'<button class="main" data-go="book">Lanjut pesan</button>':""}`},
+  return `<select id="room" aria-label="Jenis kamar">${options()}</select><div class="row"><button data-month="-1" aria-label="Bulan sebelumnya">Mundur</button><b>${m.toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</b><button data-month="1" aria-label="Bulan berikutnya">Maju</button></div><div class="cal">${cells}</div><p><small>Masuk: ${tgl(S.in)}. Keluar: ${tgl(S.out)}.<br>${A.updated?"Abu-abu dicoret berarti penuh. ":""}${status()}</small></p>${S.out?'<button class="main" data-go="book">Lanjut pesan</button>':""}`},
  book:()=>`<h2>Kirim pesanan</h2><select id="room" aria-label="Jenis kamar">${options()}</select><p>Masuk: ${tgl(S.in)}<br>Keluar: ${tgl(S.out)}${estimasi()}</p><button data-go="cal">Ubah tanggal</button><input id="name" placeholder="Nama lengkap" value="${S.name.replace(/"/g,"&quot;")}"><input id="guests" type="number" min="1" aria-label="Jumlah tamu" value="${S.guests}"><button class="main" id="send">Kirim lewat WhatsApp</button><p id="msg" role="alert"></p>`
 };
 function render(){const v=views[location.hash.slice(1)]?location.hash.slice(1):"home";$("#intro").hidden=!!location.hash;$("#body").innerHTML=views[v]();$("#back").style.visibility=v==="home"?"hidden":"visible";document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v))}
@@ -73,7 +73,29 @@ if(window.maplibregl){
  $("#dusk").onclick=e=>{dusk=!dusk;e.target.textContent=dusk?"Siang":"Senja";
   map.setSky({"sky-color":dusk?"#2b3566":"#8ec5ea","horizon-color":dusk?"#ff9d5c":"#eaf4f8","fog-color":dusk?"#c9785a":"#dfe9ec","sky-horizon-blend":.6,"horizon-fog-blend":.5});
   map.getCanvas().style.filter=dusk?"sepia(.35) saturate(1.3) brightness(.82)":""};
- $("#home").onclick=home;
+ let jeda=[];
+ const stopTur=()=>{if(!jeda.length)return;jeda.forEach(clearTimeout);jeda=[];map.stop();$("#narasi").textContent="";$("#tur").textContent="Tur udara"};
+ const adegan=[["Puncak Rinjani, 3.726 meter",[116.4575,-8.4114],12.8,20],["Lembah Sembalun",C.lokasi,12.5,110],["Rana Campersite",C.lokasi,16.5,220]];
+ $("#tur").onclick=e=>{if(jeda.length)return stopTur();e.target.textContent="Hentikan";
+  adegan.forEach(([teks,center,zoom,bearing],i)=>jeda.push(setTimeout(()=>{$("#narasi").textContent=teks;map.flyTo({center,zoom,bearing,pitch:70,padding:pad(),duration:5500,essential:true})},i*6500)));
+  jeda.push(setTimeout(stopTur,19500))};
+ ["mousedown","touchstart","wheel"].forEach(x=>map.on(x,stopTur));
+ $("#rute").onclick=()=>window.open(`https://www.google.com/maps/dir/?api=1&destination=${C.lokasi[1]},${C.lokasi[0]}`,"_blank","noopener");
+ $("#home").onclick=()=>{stopTur();home()};
  $("#tilt").onclick=e=>{flat=!flat;map.easeTo({pitch:flat?0:68});e.target.textContent=flat?"Lihat 3D":"Lihat 2D"};
  $("#spin").onclick=e=>{if(timer){clearInterval(timer);timer=0;e.target.textContent="Putar"}else{timer=setInterval(()=>map.setBearing(map.getBearing()+.3),40);e.target.textContent="Berhenti"}};
 }else $("#map").textContent="Peta gagal dimuat. Periksa internet lalu muat ulang.";
+
+const CERITA=[["luar","Pulang ke kabin kayu","Rana Campersite, Sembalun Lawang. Tempat alam terasa seperti rumah."],
+["pintu","Buka pintunya","Di balik pintu geser, atap kayu melengkung tinggi."],
+["kamar","Tidur di bawah lengkung kayu","Kasur besar, sofa santai, dan lampu hangat di samping tempat tidur."],
+["twin","Berdua atau bersama teman","Pilihan dua tempat tidur. Tanyakan susunan kamar saat memesan."],
+["teh","Seduh yang hangat","Ketel, teh, gula, dan air mineral sudah disiapkan."],
+["mandi","Kamar mandi di dalam","Shower dan toilet duduk di dalam kabin."],
+["jendela","Pagi dari balik tirai","Bangun dan lihat bukit hijau tepat di depan pintu."],
+["senja","Sore bersama bulan","Lampu teras menyala, gunung berdiri di kejauhan."]];
+let bab=0;
+function cerita(n){bab=(n+CERITA.length)%CERITA.length;const[f,j,t]=CERITA[bab],old=$("#shot"),img=old.cloneNode();img.src=f+".jpg";img.alt=j;old.replaceWith(img);
+ $("#judul").textContent=j;$("#cerita").textContent=t;$("#prev").style.visibility=bab?"visible":"hidden";$("#titik").innerHTML=CERITA.map((_,i)=>`<i class="${i===bab?"on":""}"></i>`).join("")}
+$("#maju").onclick=$("#arch").onclick=()=>cerita(bab+1);$("#prev").onclick=()=>cerita(bab-1);$("#peta").onclick=()=>go("home");
+cerita(0);

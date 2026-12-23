@@ -6,7 +6,7 @@ window.CONFIG={
   ],
   ulasan:[ // {nama:"...",bintang:5,isi:"..."}
   ],
-  galeri:["foto.jpg","video.mp4"], // tambah: "foto2.jpg", dst
+  galeri:["luar.jpg","pintu.jpg","kamar.jpg","twin.jpg","teh.jpg","mandi.jpg","jendela.jpg","senja.jpg"],
   kamar:{ // unit = jumlah yang tersedia
     cabin:{nama:"Cabin",harga:"Tanya harga",unit:1},
     kecil:{nama:"Tenda kecil",harga:"Rp150.000",unit:1},
