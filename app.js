@@ -21,12 +21,12 @@ const views={
  <div class="booking-row"><a href="https://www.agoda.com/id-id/rana-campersite" target="_blank" rel="noopener">Agoda ↗</a><a href="https://www.traveloka.com/id-id/hotel/indonesia/rana-campersite-9000008394707" target="_blank" rel="noopener">Traveloka ↗</a></div>`,
  ulas:()=>{const u=C.ulasan[ulasanKe%(C.ulasan.length||1)];return `<h2>Ulasan tamu</h2>
  <section class="google-review">
-  <div class="google-score"><strong>5,0</strong><div><div class="google-stars">★★★★★</div><b>Google Reviews</b><div><small>10 ulasan publik</small></div></div></div>
-  <p>Penilaian Rana Campersite di Google saat data terakhir terindeks.</p>
-  <a href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Baca 10 ulasan asli di Google ↗</a>
+  <div class="google-score"><strong>5,0</strong><div><div class="google-stars" aria-label="5 dari 5 bintang">★★★★★</div><b>Google Reviews</b><div><small>10 ulasan publik</small></div></div></div>
+  <p>Terima kasih sudah mempercayai Rana Campersite. Lihat penilaian dan pengalaman tamu langsung dari Google.</p>
+  <a href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Lihat ulasan di Google ↗</a>
  </section>
  ${u?`<div class="card"><b>${esc(u.nama)}</b>, ${u.bintang} dari 5<p>${esc(u.isi.slice(0,220))}</p>${C.ulasan.length>1?'<button id="lain">Ulasan lain</button>':""}</div>`:""}
- <p><small>Kutipan ulasan individual belum tersedia dari sumber Google yang dapat diakses. Untuk menjaga keaslian, ulasan tidak ditampilkan sebagai kutipan buatan.</small></p>
+ <p><small>Ulasan lengkap dibuka di Google agar nama, isi, dan penilaian tetap sesuai sumber aslinya.</small></p>
  <select id="rate" aria-label="Nilai">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} dari 5</option>`).join("")}</select><textarea id="review" rows="2" placeholder="Ceritakan pengalamanmu"></textarea><button class="main" id="kirimUlasan">Kirim ulasan lewat WhatsApp</button>`},
  home:()=>`<img class="hero" src="luar.jpg" alt="Rana Campersite" onerror="this.remove()"><h1>Bermalam di Sembalun, dekat Rinjani</h1><p>Cabin dan tenda di Sembalun Lawang, Lombok Timur.</p><div id="weather">${cuaca}</div><button class="main" data-go="cal">Cek tanggal kosong</button>`,
  rooms:()=>`<h2>Pilih penginapan</h2>`+Object.entries(C.kamar).map(([k,r])=>`<button class="room" data-room="${k}"><b>${r.nama}</b><span>${r.harga}</span></button>`).join(""),
