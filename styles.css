@@ -9,3 +9,11 @@
 
 .map-load-message{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(340px,80vw);padding:14px 18px;background:rgba(249,247,239,.96);color:#20392e;text-align:center;font:12px/1.6 "DM Sans",Arial,sans-serif;box-shadow:0 8px 30px #14291f30}
 #ranaMap{width:100%;height:100%;min-height:100%;background:linear-gradient(135deg,#879e8d,#d4d1b4)}
+
+.weather-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 18px}
+.weather-summary span{background:#e9ede5;padding:8px 7px;color:#5e6d60;font-size:8px;line-height:1.5}
+.weather-summary b{display:block;color:#20392e;font-size:9px}
+.availability-status{padding:10px 11px;margin-top:7px;font-size:9px;line-height:1.6;border-left:3px solid #9a9d8e;background:#eeefe8;color:#5d665c}
+.availability-status.available{border-color:#52785c;background:#e8f0e7;color:#315c3c}
+.availability-status.unavailable{border-color:#bd554b;background:#f5e8e5;color:#8d3832}
+@media(max-width:700px){.weather-summary{margin-bottom:12px}.weather-summary span{font-size:7px;padding:6px 5px}}
