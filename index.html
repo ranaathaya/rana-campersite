@@ -117,6 +117,13 @@ nav button.on{background:var(--ink);color:white}
  #tools{top:10px;right:10px}
 }
 
+
+.external-links{border-top:1px solid #1f3d3020;padding-top:10px;display:grid;gap:7px;font-size:12px}
+.rating-google{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.rating-google strong{font-size:13px;color:#1f3d30}.rating-google span{color:#68766c}
+.external-links a{color:#1f3d30;text-decoration:none;font-weight:700}.external-links a:hover{text-decoration:underline;color:#9f4a2d}
+.booking-links,.social-links{display:flex;gap:7px}.booking-links a,.social-links a{background:#1f3d3010;padding:7px 10px;border-radius:9px}
+@media(max-width:720px){.external-links{gap:5px;padding-top:7px;font-size:11px}.booking-links a,.social-links a{padding:5px 9px}}
+
 </style></head><body>
 <section id="intro"><video src="video.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
 <header><img src="logo.png" alt="Rana Campersite" onerror="this.outerHTML='<b>Rana Campersite</b>'"><button id="peta">Lihat peta</button></header>
@@ -127,7 +134,13 @@ nav button.on{background:var(--ink);color:white}
 <div id="map"></div><div id="narasi" aria-live="polite"></div>
 <div id="tools"><button id="tilt">Lihat 2D</button><button id="tur">Tur udara</button><button id="rute">Rute</button><button id="dusk">Senja</button><button id="spin">Putar</button><button id="home">Ke Rana</button></div>
 <main id="panel"><header><button id="back">Kembali</button><b>Rana Campersite</b></header><div id="body"></div>
-<nav><button data-go="rooms">Penginapan</button><button data-go="cal">Kalender</button><button data-go="promo">Promo</button><button data-go="ulas">Ulasan</button><button data-go="book">Pesan</button></nav></main>
+<nav><button data-go="rooms">Penginapan</button><button data-go="cal">Kalender</button><button data-go="promo">Promo</button><button data-go="ulas">Ulasan</button><button data-go="book">Pesan</button></nav>
+<div class="external-links" aria-label="Informasi dan media sosial Rana Campersite">
+  <div class="rating-google"><strong>Google 5,0 ★</strong><span>10 ulasan</span><a href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Baca ulasan Google ↗</a></div>
+  <div class="booking-links"><a href="https://www.agoda.com/id-id/rana-campersite" target="_blank" rel="noopener">Agoda</a><a href="https://www.traveloka.com/id-id/hotel/indonesia/rana-campersite-9000008394707" target="_blank" rel="noopener">Traveloka</a></div>
+  <div class="social-links"><a href="https://instagram.com/ranacampersite" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/ranacampersite" target="_blank" rel="noopener">TikTok</a></div>
+</div>
+</main>
 <script src="config.js"></script><script src="availability.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
 <script>if(!location.hash) location.hash="#home";</script>
