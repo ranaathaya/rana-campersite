@@ -14,5 +14,4 @@ Coba: klik dua kali index.html (perlu internet).
 Pesanan langsung / WhatsApp: isi manual.json, contoh {"cabin":[["2026-12-30","2027-01-02"]],"kecil":[],"besar":[]}
 (tanggal kedua = hari keluar). Pesanan ini TIDAK otomatis menutup tanggal di OTA, tutup juga di sana.
 Sinkron sekitar tiap jam dan bisa terlambat, jadi tetap konfirmasi sebelum menerima pembayaran.
-Foto: simpan foto kabin dengan nama foto.jpg di folder yang sama dengan index.html.
-Layar pembuka: taruh logo.png (latar transparan) dan video.mp4 di folder yang sama.
+Foto dan teksnya diatur di config.js (bagian galeri). Tampilan diatur di style.css.
