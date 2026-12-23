@@ -29,7 +29,7 @@
       <section class="panel-view active" id="viewDiscover">
         <p class="eyebrow">WELCOME TO RANA</p>
         <h1>A little closer<br>to <em>nature.</em></h1>
-        <p class="panel-copy">A quiet place to slow down, breathe the mountain air, and make room for moments that matter.</p>
+        <p class="panel-copy">A quiet place to slow down, breathe the mountain air, and make room for moments that matter.</p><div id="weatherSummary" class="weather-summary">Memuat cuaca Sembalun…</div>
         <div class="panel-actions">
           <button class="primary-action" data-view="stay">EXPLORE YOUR STAY <span>↗</span></button>
           <button class="quiet-action" id="focusRana">FIND RANA ON MAP <span>⌖</span></button>
@@ -67,7 +67,7 @@
           <label for="guests">GUESTS</label>
           <select id="guests" name="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select>
           <button class="primary-action full-action" type="submit">SEND BOOKING INQUIRY <span>↗</span></button>
-          <p class="form-note">Booking is confirmed by our team via WhatsApp.</p>
+          <div id="availabilityStatus" class="availability-status neutral" role="status">Pilih tanggal untuk memeriksa kalender.</div><p id="calendarUpdated" class="form-note">Kalender belum tersambung otomatis; konfirmasi via WhatsApp.</p><p class="form-note">Booking dikonfirmasi oleh tim Rana melalui WhatsApp. Pemeriksaan kalender bukan penguncian kamar.</p>
         </form>
       </section>
       <div class="panel-footer"><span>LESS NOISE. MORE SKY.</span><span class="footer-dash"></span><span>RANA, SEMBALUN</span></div>
@@ -85,7 +85,7 @@
     </div>
     <div class="map-credit">MAP DATA © OPENSTREETMAP · OPENFREEMAP</div>
   </main>
-  <script src="app.js"></script>
+  <script src="config.js"></script><script src="availability.js"></script><script src="app.js"></script>
   <script type="module" src="map.js"></script>
 </body>
 </html>
