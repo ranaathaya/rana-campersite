@@ -1,65 +1,61 @@
-const CONFIG=window.CONFIG||{};
-const AVAIL=window.AVAIL||{updated:null,booked:{cabin:[],kecil:[],besar:[]}};
-const views=["discover","stay","booking"];
-const labels={discover:"A HIDEAWAY IN THE HIGHLANDS",stay:"CHOOSE YOUR EXPERIENCE",booking:"MAKE IT A REAL GETAWAY"};
-const $=s=>document.querySelector(s);
-function showView(name){
- if(!views.includes(name))return;
- views.forEach(v=>$("#view"+v[0].toUpperCase()+v.slice(1))?.classList.toggle("active",v===name));
- $("#panelKicker").textContent=labels[name];
- document.querySelectorAll(".dock-item").forEach(b=>b.classList.toggle("selected",b.dataset.view===name));
- $(".panel-index").textContent="0"+(views.indexOf(name)+1)+" / 03";
-}
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
-document.querySelectorAll(".stay-option").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll(".stay-option").forEach(x=>x.classList.remove("chosen"));
- b.classList.add("chosen");$("#stayType").value=b.dataset.choice;showView("booking");checkAvailability();
-}));
-const today=new Date(),localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-const checkin=$("#checkin"),checkout=$("#checkout"),stayType=$("#stayType"),availability=$("#availabilityStatus");
-if(checkin&&checkout){
- checkin.min=localDate;checkout.min=localDate;
- checkin.addEventListener("change",()=>{checkout.min=checkin.value||localDate;if(checkout.value&&checkout.value<=checkin.value)checkout.value="";checkAvailability();});
- checkout.addEventListener("change",checkAvailability);
- stayType.addEventListener("change",checkAvailability);
-}
-const typeKey=value=>value.startsWith("Small Tent")?"kecil":value.startsWith("Large Tent")?"besar":"cabin";
-const dateLabel=value=>value?new Date(value+"T12:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"";
-function hasConflict(key,start,end){
- const bookings=AVAIL.booked?.[key]||[],units=CONFIG.kamar?.[key]?.unit||1;
- for(let d=new Date(start+"T12:00:00");d<new Date(end+"T12:00:00");d.setDate(d.getDate()+1)){
-  const day=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-  const occupied=bookings.filter(([a,b])=>day>=a&&day<b).length;
-  if(occupied>=units)return true;
- }
- return false;
-}
-function checkAvailability(){
- if(!availability)return;
- if(!checkin.value||!checkout.value||checkout.value<=checkin.value){availability.textContent="Pilih tanggal check-in dan check-out untuk memeriksa kalender.";availability.className="availability-status neutral";return;}
- if(!AVAIL.updated){availability.textContent="Kalender belum diperbarui. Tanggal akan dikonfirmasi oleh tim Rana melalui WhatsApp.";availability.className="availability-status neutral";return;}
- const key=typeKey(stayType.value);
- if(hasConflict(key,checkin.value,checkout.value)){availability.textContent="Tanggal tersebut tercatat penuh pada kalender yang tersinkron. Silakan pilih tanggal lain atau hubungi tim Rana untuk konfirmasi.";availability.className="availability-status unavailable";}
- else{availability.textContent=(AVAIL.sources>0?"Tidak ada bentrok pada kalender iCal yang tersinkron.":"Tidak ada bentrok pada daftar pesanan manual yang tercatat.")+" Ketersediaan akhir tetap dikonfirmasi oleh tim Rana.";availability.className="availability-status available";}
-}
-$("#bookingForm")?.addEventListener("submit",event=>{
- event.preventDefault();
- const number=CONFIG.whatsapp||"";
- if(!number){alert("Nomor WhatsApp belum diatur.");return;}
- if(checkout.value<=checkin.value){alert("Tanggal check-out harus setelah check-in.");return;}
- const f=new FormData(event.currentTarget);
- const key=typeKey(f.get("stayType"));
- if(AVAIL.updated&&hasConflict(key,f.get("checkin"),f.get("checkout"))){alert("Tanggal tercatat penuh pada kalender tersinkron. Silakan pilih tanggal lain.");return;}
- const message=["Halo Rana Campersite, saya ingin bertanya tentang pemesanan.","",`Nama: ${f.get("guestName")}`,`Check-in: ${f.get("checkin")}`,`Check-out: ${f.get("checkout")}`,`Pilihan menginap: ${f.get("stayType")}`,`Jumlah tamu: ${f.get("guests")}`,"","Mohon konfirmasi ketersediaan dan detailnya. Terima kasih."].join("\n");
- window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");
+const C=window.CONFIG,A=window.AVAIL,$=s=>document.querySelector(s);
+const iso=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const today=iso(new Date());
+const S={room:"cabin",month:new Date(new Date().getFullYear(),new Date().getMonth(),1),in:"",out:"",name:"",guests:"2"};
+const full=(k,d)=>(A.booked[k]||[]).filter(([a,b])=>d>=a&&d<b).length>=C.kamar[k].unit;
+const clash=(k,a,b)=>{for(let d=new Date(a+"T12:00");iso(d)<b;d.setDate(d.getDate()+1))if(full(k,iso(d)))return true;return false};
+const tgl=s=>s?new Date(s+"T12:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"belum dipilih";
+const options=()=>Object.entries(C.kamar).map(([k,r])=>`<option value="${k}" ${k===S.room?"selected":""}>${r.nama}</option>`).join("");
+const status=()=>A.updated?"Diperbarui "+new Date(A.updated).toLocaleString("id-ID"):"Kalender belum tersambung. Ketersediaan dikonfirmasi lewat WhatsApp.";
+let cuaca="<span>Memuat cuaca Sembalun</span>";
+const estimasi=()=>{if(!S.out)return"";const n=Math.round((new Date(S.out)-new Date(S.in))/864e5),h=+C.kamar[S.room].harga.replace(/\D/g,"");return `<br><b>${n} malam${h?", perkiraan Rp"+(n*h).toLocaleString("id-ID"):""}</b>`};
+const views={
+ home:()=>`<img class="hero" src="foto.jpg" alt="Rana Campersite" onerror="this.remove()"><h1>Bermalam di Sembalun, dekat Rinjani</h1><p>Cabin dan tenda di Sembalun Lawang, Lombok Timur.</p><div id="weather">${cuaca}</div><button class="main" data-go="cal">Cek tanggal kosong</button>`,
+ rooms:()=>`<h2>Pilih penginapan</h2>`+Object.entries(C.kamar).map(([k,r])=>`<button class="room" data-room="${k}"><b>${r.nama}</b><span>${r.harga}</span></button>`).join(""),
+ cal:()=>{const m=S.month,y=m.getFullYear(),n=m.getMonth();let cells="MSSRKJS".split("").map(x=>`<small>${x}</small>`).join("")+"<i></i>".repeat(m.getDay());
+  for(let i=1;i<=new Date(y,n+1,0).getDate();i++){const d=iso(new Date(y,n,i,12)),f=full(S.room,d),checkoutOk=S.in&&!S.out&&d>S.in&&!clash(S.room,S.in,d);
+   cells+=`<button data-day="${d}" class="${f?"full":""} ${d===S.in||d===S.out||(d>S.in&&d<S.out)?"pick":""}" ${d<today||(f&&!checkoutOk)?"disabled":""}>${i}</button>`}
+  return `<select id="room" aria-label="Jenis kamar">${options()}</select><div class="row"><button data-month="-1" aria-label="Bulan sebelumnya">Mundur</button><b>${m.toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</b><button data-month="1" aria-label="Bulan berikutnya">Maju</button></div><div class="cal">${cells}</div><p><small>Masuk: ${tgl(S.in)}. Keluar: ${tgl(S.out)}.<br>${A.updated?"Merah berarti penuh. ":""}${status()}</small></p>${S.out?'<button class="main" data-go="book">Lanjut pesan</button>':""}`},
+ book:()=>`<h2>Kirim pesanan</h2><select id="room" aria-label="Jenis kamar">${options()}</select><p>Masuk: ${tgl(S.in)}<br>Keluar: ${tgl(S.out)}${estimasi()}</p><button data-go="cal">Ubah tanggal</button><input id="name" placeholder="Nama lengkap" value="${S.name.replace(/"/g,"&quot;")}"><input id="guests" type="number" min="1" aria-label="Jumlah tamu" value="${S.guests}"><button class="main" id="send">Kirim lewat WhatsApp</button><p id="msg" role="alert"></p>`
+};
+function render(){const v=views[location.hash.slice(1)]?location.hash.slice(1):"home";$("#body").innerHTML=views[v]();$("#back").style.visibility=v==="home"?"hidden":"visible";document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v))}
+let depth=0;
+const go=v=>{if(location.hash==="#"+v)return;depth++;location.hash=v};
+$("#back").onclick=()=>{if(depth>0){depth--;history.back()}else location.hash="home"};
+addEventListener("hashchange",render);
+$("#panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.go)go(d.go);
+ if(d.room){S.room=d.room;S.in=S.out="";go("cal")}
+ if(d.month){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+ +d.month,1);render()}
+ if(d.day){if(!S.in||S.out||d.day<=S.in||clash(S.room,S.in,d.day)){if(full(S.room,d.day))return;S.in=d.day;S.out=""}else S.out=d.day;render()}
+ if(t.id==="send"){if(!S.name.trim()||!S.out){$("#msg").textContent="Isi nama dan pilih tanggal masuk serta keluar dulu.";return}
+  const text=`Halo Rana Campersite, saya ${S.name}. Mau pesan ${C.kamar[S.room].nama}, masuk ${tgl(S.in)}, keluar ${tgl(S.out)}, ${S.guests} tamu. Apakah tersedia?`;
+  window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`,"_blank","noopener")}
 });
-const weather=$("#weatherSummary");
-if(weather&&CONFIG.lokasi){
- fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lokasi[1]}&longitude=${CONFIG.lokasi[0]}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3`)
- .then(r=>{if(!r.ok)throw Error("Weather unavailable");return r.json();})
- .then(({daily})=>{weather.innerHTML=daily.time.map((d,i)=>`<span><b>${["Hari ini","Besok","Lusa"][i]}</b> ${Math.round(d.temperature_2m_min[i])}–${Math.round(d.temperature_2m_max[i])}°C · Hujan ${daily.precipitation_probability_max[i]??"-"}%</span>`).join("");})
- .catch(()=>{weather.textContent="Info cuaca sementara tidak tersedia.";});
-}
-const updated=$("#calendarUpdated");
-if(updated)updated.textContent=AVAIL.updated?"Sinkron terakhir: "+new Date(AVAIL.updated).toLocaleString("id-ID"):"Kalender belum tersambung otomatis; konfirmasi via WhatsApp.";
-showView("discover");
+$("#panel").addEventListener("input",e=>{const t=e.target;if(t.id==="name")S.name=t.value;if(t.id==="guests")S.guests=t.value;if(t.id==="room"){S.room=t.value;S.in=S.out="";render()}});
+render();
+fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lokasi[1]}&longitude=${C.lokasi[0]}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3`)
+ .then(r=>r.json()).then(({daily:d})=>{cuaca=d.time.map((t,i)=>`<span>${["Hari ini","Besok","Lusa"][i]}<b>${Math.round(d.temperature_2m_min[i])}-${Math.round(d.temperature_2m_max[i])}°C</b>Hujan ${d.precipitation_probability_max[i]??"-"}%</span>`).join("")})
+ .catch(()=>{cuaca="<span>Cuaca belum bisa dimuat</span>"}).finally(()=>{const w=$("#weather");if(w)w.innerHTML=cuaca});
+
+if(window.maplibregl){
+ const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:C.lokasi,zoom:12.6,pitch:68,bearing:20,maxPitch:80});
+ const pad=()=>innerWidth>720?{left:380}:{bottom:innerHeight*.66};
+ const home=()=>map.flyTo({center:C.lokasi,zoom:13,pitch:68,bearing:20,padding:pad()});
+ map.on("load",()=>{
+  const dem={type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"Terrain Tiles (AWS)"};
+  map.addSource("dem",dem);map.addSource("shade",dem);
+  map.addLayer({id:"shade",type:"hillshade",source:"shade",paint:{"hillshade-exaggeration":.35}},map.getStyle().layers.find(l=>l.type==="symbol")?.id);
+  map.setTerrain({source:"dem",exaggeration:1.4});
+  const pin=document.createElement("div");pin.className="pin";
+  new maplibregl.Marker({element:pin}).setLngLat(C.lokasi).setPopup(new maplibregl.Popup().setText("Rana Campersite")).addTo(map);
+  home();
+ });
+ let flat=false,timer,dusk=false;
+ $("#dusk").onclick=e=>{dusk=!dusk;e.target.textContent=dusk?"Siang":"Senja";
+  map.setSky({"sky-color":dusk?"#2b3566":"#8ec5ea","horizon-color":dusk?"#ff9d5c":"#eaf4f8","fog-color":dusk?"#c9785a":"#dfe9ec","sky-horizon-blend":.6,"horizon-fog-blend":.5});
+  map.getCanvas().style.filter=dusk?"sepia(.35) saturate(1.3) brightness(.82)":""};
+ $("#home").onclick=home;
+ $("#tilt").onclick=e=>{flat=!flat;map.easeTo({pitch:flat?0:68});e.target.textContent=flat?"Lihat 3D":"Lihat 2D"};
+ $("#spin").onclick=e=>{if(timer){clearInterval(timer);timer=0;e.target.textContent="Putar"}else{timer=setInterval(()=>map.setBearing(map.getBearing()+.3),40);e.target.textContent="Berhenti"}};
+}else $("#map").textContent="Peta gagal dimuat. Periksa internet lalu muat ulang halaman.";
