@@ -37,10 +37,10 @@ function hasConflict(key,start,end){
 function checkAvailability(){
  if(!availability)return;
  if(!checkin.value||!checkout.value||checkout.value<=checkin.value){availability.textContent="Pilih tanggal check-in dan check-out untuk memeriksa kalender.";availability.className="availability-status neutral";return;}
- if(!AVAIL.updated){availability.textContent="Kalender OTA belum tersambung. Tanggal akan dikonfirmasi oleh tim Rana melalui WhatsApp.";availability.className="availability-status neutral";return;}
+ if(!AVAIL.updated){availability.textContent="Kalender belum diperbarui. Tanggal akan dikonfirmasi oleh tim Rana melalui WhatsApp.";availability.className="availability-status neutral";return;}
  const key=typeKey(stayType.value);
  if(hasConflict(key,checkin.value,checkout.value)){availability.textContent="Tanggal tersebut tercatat penuh pada kalender yang tersinkron. Silakan pilih tanggal lain atau hubungi tim Rana untuk konfirmasi.";availability.className="availability-status unavailable";}
- else{availability.textContent="Tidak ada bentrok pada kalender tersinkron untuk rentang ini. Ketersediaan akhir tetap dikonfirmasi oleh tim Rana.";availability.className="availability-status available";}
+ else{availability.textContent=(AVAIL.sources>0?"Tidak ada bentrok pada kalender iCal yang tersinkron.":"Tidak ada bentrok pada daftar pesanan manual yang tercatat.")+" Ketersediaan akhir tetap dikonfirmasi oleh tim Rana.";availability.className="availability-status available";}
 }
 $("#bookingForm")?.addEventListener("submit",event=>{
  event.preventDefault();
