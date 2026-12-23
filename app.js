@@ -11,7 +11,6 @@ const status=()=>A.updated?"Diperbarui "+new Date(A.updated).toLocaleString("id-
 let cuaca="<span>Memuat cuaca Sembalun</span>";
 const estimasi=()=>{if(!S.out)return"";const n=Math.round((new Date(S.out)-new Date(S.in))/864e5),h=+C.kamar[S.room].harga.replace(/\D/g,"");return `<br><b>${n} malam${h?", perkiraan Rp"+(n*h).toLocaleString("id-ID"):""}</b>`};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-let ulasanKe=0;
 const views={
  media:()=>`<h2>Ikuti Rana</h2><p>Cerita, suasana, dan kabar terbaru dari Rana Campersite.</p>
  <div class="social-grid">
@@ -19,15 +18,11 @@ const views={
   <div class="social-card"><div><b>TikTok</b><span>@ranacampersite · Video & momen</span></div><a href="https://www.tiktok.com/@ranacampersite" target="_blank" rel="noopener">Buka ↗</a></div>
  </div>
  <div class="booking-row"><a href="https://www.agoda.com/id-id/rana-campersite" target="_blank" rel="noopener">Agoda ↗</a><a href="https://www.traveloka.com/id-id/hotel/indonesia/rana-campersite-9000008394707" target="_blank" rel="noopener">Traveloka ↗</a></div>`,
- ulas:()=>{const u=C.ulasan[ulasanKe%(C.ulasan.length||1)];return `<h2>Ulasan tamu</h2>
+ ulas:()=>`<h2>Ulasan tamu</h2>
  <section class="google-review">
-  <div class="google-score"><strong>5,0</strong><div><div class="google-stars" aria-label="5 dari 5 bintang">★★★★★</div><b>Google Reviews</b><div><small>10 ulasan publik</small></div></div></div>
-  <p>Terima kasih sudah mempercayai Rana Campersite. Lihat penilaian dan pengalaman tamu langsung dari Google.</p>
+  <p>Lihat ulasan dan pengalaman tamu Rana Campersite langsung di Google.</p>
   <a href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Lihat ulasan di Google ↗</a>
- </section>
- ${u?`<div class="card"><b>${esc(u.nama)}</b>, ${u.bintang} dari 5<p>${esc(u.isi.slice(0,220))}</p>${C.ulasan.length>1?'<button id="lain">Ulasan lain</button>':""}</div>`:""}
- <p><small>Ulasan lengkap dibuka di Google agar nama, isi, dan penilaian tetap sesuai sumber aslinya.</small></p>
- <select id="rate" aria-label="Nilai">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} dari 5</option>`).join("")}</select><textarea id="review" rows="2" placeholder="Ceritakan pengalamanmu"></textarea><button class="main" id="kirimUlasan">Kirim ulasan lewat WhatsApp</button>`},
+ </section>`,
  home:()=>`<img class="hero" src="luar.jpg" alt="Rana Campersite" onerror="this.remove()"><h1>Bermalam di Sembalun, dekat Rinjani</h1><p>Cabin dan tenda di Sembalun Lawang, Lombok Timur.</p><div id="weather">${cuaca}</div><button class="main" data-go="cal">Cek tanggal kosong</button>`,
  rooms:()=>`<h2>Pilih penginapan</h2>`+Object.entries(C.kamar).map(([k,r])=>`<button class="room" data-room="${k}"><b>${r.nama}</b><span>${r.harga}</span></button>`).join(""),
  cal:()=>{const m=S.month,y=m.getFullYear(),n=m.getMonth();let cells="MSSRKJS".split("").map(x=>`<small>${x}</small>`).join("")+"<i></i>".repeat(m.getDay());
@@ -47,8 +42,6 @@ $("#panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!
  if(d.room){S.room=d.room;S.in=S.out="";go("cal")}
  if(d.month){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+ +d.month,1);render()}
  if(d.day){if(!S.in||S.out||d.day<=S.in||clash(S.room,S.in,d.day)){if(full(S.room,d.day))return;S.in=d.day;S.out=""}else S.out=d.day;render()}
- if(t.id==="lain"){ulasanKe++;render()}
- if(t.id==="kirimUlasan"){const r=$("#review").value.trim();if(r)window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(`Ulasan untuk Rana Campersite (${$("#rate").value} dari 5): ${r}`)}`,"_blank","noopener")}
  if(t.id==="send"){if(!S.name.trim()||!S.out){$("#msg").textContent="Isi nama dan pilih tanggal masuk serta keluar dulu.";return}
   const text=`Halo Rana Campersite, saya ${S.name}. Mau pesan ${C.kamar[S.room].nama}, masuk ${tgl(S.in)}, keluar ${tgl(S.out)}, ${S.guests} tamu. Apakah tersedia?`;
   window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`,"_blank","noopener")}
