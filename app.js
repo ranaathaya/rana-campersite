@@ -1,7 +1,7 @@
 const C=window.CONFIG,A=window.AVAIL,$=s=>document.querySelector(s);
 const iso=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 const today=iso(new Date());
-const S={room:"cabin",month:new Date(new Date().getFullYear(),new Date().getMonth(),1),in:"",out:"",name:"",guests:"2"};
+const S={room:"cabin",month:new Date(new Date().getFullYear(),new Date().getMonth(),1),in:"",out:"",name:"",guests:"2",extra:{}};
 // rentang: [masuk, keluar), tanggal keluar boleh dipakai tamu berikutnya
 const full=(k,d)=>(A.booked[k]||[]).filter(([a,b])=>d>=a&&d<b).length>=C.kamar[k].unit;
 const clash=(k,a,b)=>{for(let d=new Date(a+"T12:00");iso(d)<b;d.setDate(d.getDate()+1))if(full(k,iso(d)))return true;return false};
@@ -9,18 +9,34 @@ const tgl=s=>s?new Date(s+"T12:00").toLocaleDateString("id-ID",{day:"numeric",mo
 const options=()=>Object.entries(C.kamar).map(([k,r])=>`<option value="${k}" ${k===S.room?"selected":""}>${r.nama}</option>`).join("");
 const status=()=>A.updated?"Diperbarui "+new Date(A.updated).toLocaleString("id-ID"):"Kalender belum tersambung. Ketersediaan dikonfirmasi lewat WhatsApp.";
 let cuaca="<span>Memuat cuaca Sembalun</span>";
-const estimasi=()=>{if(!S.out)return"";const n=Math.round((new Date(S.out)-new Date(S.in))/864e5),h=+C.kamar[S.room].harga.replace(/\D/g,"");return `<p class="total">${n} malam${h?", perkiraan Rp"+(n*h).toLocaleString("id-ID"):""}</p>`};
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const jumlah=v=>Math.max(0,parseInt(v)||0);
+const pesananTambah=()=>Object.entries(C.tambahan).map(([k,t])=>({...t,n:jumlah(S.extra[k])})).filter(t=>t.n);
+function hitung(){const r=C.kamar[S.room],orang=jumlah(S.guests)||1;let malam=0,akhirPekan=0;
+ for(let d=new Date(S.in+"T12:00");iso(d)<S.out;d.setDate(d.getDate()+1)){malam++;if(d.getDay()===5||d.getDay()===6)akhirPekan++}
+ const baris=[];
+ if(r.perOrang)baris.push([`${r.nama}, ${orang} orang × ${malam} malam`,r.harga*orang*malam]);
+ else if(r.weekend){if(malam-akhirPekan)baris.push([`${r.nama} weekday × ${malam-akhirPekan} malam`,r.harga*(malam-akhirPekan)]);if(akhirPekan)baris.push([`${r.nama} weekend × ${akhirPekan} malam`,r.weekend*akhirPekan])}
+ else baris.push([`${r.nama} × ${malam} malam`,r.harga*malam]);
+ if(r.htm)baris.push([`Tiket masuk, ${orang} orang × ${malam} malam`,C.htm*orang*malam]);
+ pesananTambah().forEach(t=>baris.push([`${t.nama} × ${t.n}`,t.harga*t.n]));
+ return{malam,baris,total:baris.reduce((a,b)=>a+b[1],0)}}
+const estimasi=()=>{const r=C.kamar[S.room],lebih=r.muat&&jumlah(S.guests)>r.muat?`<p class="warn">${r.nama} untuk maksimal ${r.muat} orang. Pilih paket lain atau tanyakan lewat WhatsApp.</p>`:"";
+ if(!S.out)return lebih+`<p class="note">Pilih tanggal untuk melihat perkiraan total.</p>`;const h=hitung();
+ return lebih+`<dl class="bill">${h.baris.map(([a,b])=>`<div><dt>${a}</dt><dd>${rp(b)}</dd></div>`).join("")}<div class="sum"><dt>Perkiraan total</dt><dd>${rp(h.total)}</dd></div></dl>`};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const thumb=i=>`<button class="thumb" data-foto="${i}" aria-label="Lihat foto: ${C.galeri[i].judul}"><img src="${C.galeri[i].file}" alt="" loading="lazy"></button>`;
 const stay=()=>`<div class="stay"><div>Masuk<b>${tgl(S.in)}</b></div><div>Keluar<b>${tgl(S.out)}</b></div></div>`;
 const link=(url,nama,ket)=>`<a href="${url}" target="_blank" rel="noopener"><b>${nama}</b><span>${ket}</span></a>`;
+const kartu=([k,r])=>`<button class="room" data-room="${k}">${r.foto?`<img src="${r.foto}" alt="">`:""}<div><b>${r.nama}</b><span>${rp(r.harga)}</span>${r.weekend?`<small class="end">Weekend ${rp(r.weekend)}. Harga di atas untuk weekday.</small>`:""}<small>${r.isi}</small></div></button>`;
 const views={
  home:()=>`<button class="arch" data-foto="0" aria-label="Lihat galeri foto"><img src="luar.jpg" alt="Kabin kayu Rana beratap lengkung"></button>
  <div class="intro"><h1>Pulang ke kabin kayu</h1><p>Tempat alam terasa seperti rumah, di Sembalun Lawang.</p></div>
  <button class="main" data-go="cal">Cek ketersediaan</button>
  <div id="weather">${cuaca}</div>
  <div class="strip">${[2,1,4,7].map(thumb).join("")}</div>`,
- rooms:()=>`<h2>Pilih penginapan</h2>`+Object.entries(C.kamar).map(([k,r])=>`<button class="room" data-room="${k}">${r.foto?`<img src="${r.foto}" alt="">`:""}<div><b>${r.nama}</b><span>${r.harga}</span>${r.isi?`<small>${r.isi}</small>`:""}</div></button>`).join(""),
+ rooms:()=>`<h2>Pilih penginapan</h2><p class="note">Harga per malam.</p>${Object.entries(C.kamar).map(kartu).join("")}
+ <h3>Tambahan</h3><ul class="price">${Object.values(C.tambahan).map(t=>`<li><b>${t.nama}</b><span>${rp(t.harga)}</span><small>${t.satuan[0].toUpperCase()+t.satuan.slice(1)}. ${t.isi}</small></li>`).join("")}</ul>,
  media:()=>`<h2>Galeri</h2><div class="grid">${C.galeri.map((_,i)=>thumb(i)).join("")}</div>
  <div class="links">${link("https://instagram.com/ranacampersite","Instagram","@ranacampersite")}${link("https://www.tiktok.com/@ranacampersite","TikTok","@ranacampersite")}</div>`,
  ulas:()=>`<h2>Ulasan tamu</h2>
@@ -30,7 +46,7 @@ const views={
   for(let i=1;i<=new Date(y,n+1,0).getDate();i++){const d=iso(new Date(y,n,i,12)),f=full(S.room,d),checkoutOk=S.in&&!S.out&&d>S.in&&!clash(S.room,S.in,d);
    cells+=`<button data-day="${d}" class="${f?"full":""} ${d===S.in||d===S.out||(d>S.in&&d<S.out)?"pick":""}" ${d<today||(f&&!checkoutOk)?"disabled":""}>${i}</button>`}
   return `<h2>Pilih tanggal</h2><select id="room" aria-label="Jenis kamar">${options()}</select><div class="month"><button data-month="-1" aria-label="Bulan sebelumnya">Mundur</button><b>${m.toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</b><button data-month="1" aria-label="Bulan berikutnya">Maju</button></div><div class="cal">${cells}</div>${stay()}<p class="note">${A.updated?"Tanggal yang dicoret sudah penuh. ":""}${status()}</p>${S.out?'<button class="main" data-go="book">Lanjut pesan</button>':""}`},
- book:()=>`<h2>Kirim pesanan</h2><label>Jenis kamar<select id="room">${options()}</select></label>${stay()}${estimasi()}<button data-go="cal">Ubah tanggal</button><label>Nama lengkap<input id="name" autocomplete="name" value="${esc(S.name)}"></label><label>Jumlah tamu<input id="guests" type="number" min="1" value="${esc(S.guests)}"></label><button class="main" id="send">Kirim lewat WhatsApp</button><p id="msg" role="alert"></p>`
+ book:()=>`<h2>Kirim pesanan</h2><label>Jenis kamar<select id="room">${options()}</select></label>${stay()}<button data-go="cal">Ubah tanggal</button><label>Nama lengkap<input id="name" autocomplete="name" value="${esc(S.name)}"></label><label>Jumlah tamu<input id="guests" type="number" min="1" value="${esc(S.guests)}"></label><h3>Tambahan</h3>${Object.entries(C.tambahan).map(([k,t])=>`<label class="qty"><span>${t.nama}<small>${rp(t.harga)} ${t.satuan}</small></span><input type="number" min="0" inputmode="numeric" data-extra="${k}" value="${jumlah(S.extra[k])}"></label>`).join("")}<p class="note">Sarapan dipesan paling lambat H-1, paket grill H-2.</p><div id="total">${estimasi()}</div><button class="main" id="send">Kirim lewat WhatsApp</button><p id="msg" role="alert"></p>`
 };
 let shown;
 function render(){const v=views[location.hash.slice(1)]?location.hash.slice(1):"home",b=$("#body"),y=v===shown?b.scrollTop:0;shown=v;b.innerHTML=views[v]();b.scrollTop=y;$("#back").hidden=v==="home";document.querySelectorAll("nav button").forEach(x=>{const on=x.dataset.go===v;x.classList.toggle("on",on);on?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current")})}
@@ -46,10 +62,11 @@ $("#panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!
  if(d.month){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+ +d.month,1);render()}
  if(d.day){if(!S.in||S.out||d.day<=S.in||clash(S.room,S.in,d.day)){if(full(S.room,d.day))return;S.in=d.day;S.out=""}else S.out=d.day;render()}
  if(t.id==="send"){if(!S.name.trim()||!S.out){$("#msg").textContent="Isi nama dan pilih tanggal masuk serta keluar dulu.";return}
-  const text=`Halo Rana Campersite, saya ${S.name}. Mau pesan ${C.kamar[S.room].nama}, masuk ${tgl(S.in)}, keluar ${tgl(S.out)}, ${S.guests} tamu. Apakah tersedia?`;
+  const tambah=pesananTambah().map(t=>`${t.nama} × ${t.n}`).join(", ");
+  const text=`Halo Rana Campersite, saya ${S.name}. Mau pesan ${C.kamar[S.room].nama}, masuk ${tgl(S.in)}, keluar ${tgl(S.out)}, ${S.guests} tamu.${tambah?` Tambahan: ${tambah}.`:""} Perkiraan total ${rp(hitung().total)}. Apakah tersedia?`;
   window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`,"_blank","noopener")}
 });
-$("#panel").addEventListener("input",e=>{const t=e.target;if(t.id==="name")S.name=t.value;if(t.id==="guests")S.guests=t.value;if(t.id==="room"){S.room=t.value;S.in=S.out="";render()}});
+$("#panel").addEventListener("input",e=>{const t=e.target;if(t.id==="name")S.name=t.value;if(t.id==="guests")S.guests=t.value;if(t.dataset.extra)S.extra[t.dataset.extra]=t.value;if(t.id==="guests"||t.dataset.extra)$("#total").innerHTML=estimasi();if(t.id==="room"){S.room=t.value;S.in=S.out="";render()}});
 render();
 // galeri layar penuh
 let ke=0,asal;
