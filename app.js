@@ -12,7 +12,7 @@ let cuaca="<span>Memuat cuaca Sembalun</span>";
 const estimasi=()=>{if(!S.out)return"";const n=Math.round((new Date(S.out)-new Date(S.in))/864e5),h=+C.kamar[S.room].harga.replace(/\D/g,"");return `<br><b>${n} malam${h?", perkiraan Rp"+(n*h).toLocaleString("id-ID"):""}</b>`};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const views={
- media:()=>`<h2>Ikuti Rana</h2><p>Cerita, suasana, dan kabar terbaru dari Rana Campersite.</p>
+ media:()=>`<h2>Media</h2>
  <div class="social-grid">
   <div class="social-card"><div><b>Instagram</b><span>@ranacampersite · Foto & cerita</span></div><a href="https://instagram.com/ranacampersite" target="_blank" rel="noopener">Buka ↗</a></div>
   <div class="social-card"><div><b>TikTok</b><span>@ranacampersite · Video & momen</span></div><a href="https://www.tiktok.com/@ranacampersite" target="_blank" rel="noopener">Buka ↗</a></div>
@@ -24,10 +24,9 @@ const views={
    <strong>5,0</strong>
    <div><div class="google-stars" aria-label="Bintang lima dari lima">★★★★★</div><span class="google-count">10 ulasan Google</span></div>
   </div>
-  <p>Pengalaman tamu Rana Campersite. Baca ulasan lengkap langsung melalui Google.</p>
-  <a class="google-link" href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Lihat ulasan di Google <span aria-hidden="true">↗</span></a>
+  <a class="google-link" href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Ulasan Google ↗</a>
  </section>`,
- home:()=>`<img class="hero" src="luar.jpg" alt="Rana Campersite" onerror="this.remove()"><h1>Bermalam di Sembalun, dekat Rinjani</h1><p>Cabin dan tenda di Sembalun Lawang, Lombok Timur.</p><div id="weather">${cuaca}</div><button class="main" data-go="cal">Cek tanggal kosong</button>`,
+ home:()=>`<img class="hero" src="luar.jpg" alt="Rana Campersite" onerror="this.remove()"><h1>Stay in Sembalun.</h1><div id="weather">${cuaca}</div><button class="main" data-go="cal">Cek ketersediaan</button>`,
  rooms:()=>`<h2>Pilih penginapan</h2>`+Object.entries(C.kamar).map(([k,r])=>`<button class="room" data-room="${k}"><b>${r.nama}</b><span>${r.harga}</span></button>`).join(""),
  cal:()=>{const m=S.month,y=m.getFullYear(),n=m.getMonth();let cells="MSSRKJS".split("").map(x=>`<small>${x}</small>`).join("")+"<i></i>".repeat(m.getDay());
   for(let i=1;i<=new Date(y,n+1,0).getDate();i++){const d=iso(new Date(y,n,i,12)),f=full(S.room,d),checkoutOk=S.in&&!S.out&&d>S.in&&!clash(S.room,S.in,d);
