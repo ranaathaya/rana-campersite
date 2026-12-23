@@ -29,6 +29,6 @@ for room, events in manual.items():
     if room in booked:
         booked[room].extend(events)
 
-updated = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds") if synced_sources else None
+updated = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 with open("availability.js", "w", encoding="utf-8") as file:
-    file.write("window.AVAIL=" + json.dumps({"updated": updated, "booked": booked}) + ";\n")
+    file.write("window.AVAIL=" + json.dumps({"updated": updated, "sources": synced_sources, "booked": booked}) + ";\n")
