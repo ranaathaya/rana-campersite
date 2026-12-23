@@ -1,6 +1,7 @@
 window.CONFIG={
   whatsapp:"6281973207871",
-  lokasi:[116.5330,-8.3650], // [bujur, lintang] GANTI dengan titik asli dari Google Maps
+  lokasi:[116.5233636,-8.363107], // [bujur, lintang] dari Google Maps (JGPF+P9J, Sembalun Lawang)
+  video:"7721475414593391873", // ID video TikTok (angka di ujung link videonya)
   galeri:[
     {file:"luar.jpg",judul:"Pulang ke kabin kayu",cerita:"Rana Campersite, Sembalun Lawang. Tempat alam terasa seperti rumah.",judul_en:"Come home to the cabin",cerita_en:"Rana Campersite, Sembalun Lawang. Where nature feels like home."},
     {file:"pintu.jpg",judul:"Buka pintunya",cerita:"Di balik pintu geser, atap kayu melengkung tinggi.",judul_en:"Open the door",cerita_en:"Behind the sliding door, a curved wooden roof rises high."},

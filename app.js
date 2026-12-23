@@ -36,6 +36,8 @@ const thumb=i=>`<button class="thumb" data-foto="${i}" aria-label="${T("Lihat fo
 const stay=()=>`<div class="stay"><div>${T("Masuk","Check-in")}<b>${tgl(S.in)}</b></div><div>${T("Keluar","Check-out")}<b>${tgl(S.out)}</b></div></div>`;
 const link=(url,nama,ket)=>`<a href="${url}" target="_blank" rel="noopener"><b>${nama}</b><span>${ket}</span></a>`;
 const kartu=([k,r])=>`<button class="room" data-room="${k}">${r.foto?`<img src="${r.foto}" alt="">`:""}<div><b>${L(r,"nama")}</b><span>${rp(r.harga)}</span>${r.weekend?`<small class="end">Weekend ${rp(r.weekend)}</small>`:""}<small>${L(r,"isi")}</small></div></button>`;
+const video=()=>C.video?`<div class="video"><button data-video aria-label="${T("Putar video TikTok","Play TikTok video")}"><img src="senja.jpg" alt=""><span>${T("Putar video","Play video")}</span></button></div>
+ <p class="note">${T("Video tidak muncul?","Video not showing?")} <a href="https://www.tiktok.com/@ranacampersite/video/${C.video}" target="_blank" rel="noopener">${T("Buka di TikTok","Open on TikTok")}</a></p>`:"";
 const views={
  home:()=>`<button class="arch" data-foto="0" aria-label="${T("Lihat galeri foto","Open photo gallery")}"><img src="luar.jpg" alt="${T("Kabin kayu Rana beratap lengkung","Rana wooden cabin with a curved roof")}"></button>
  <div class="intro"><h1>${T("Pulang ke kabin kayu","Come home to the cabin")}</h1><p>${T("Tempat alam terasa seperti rumah, di Sembalun Lawang.","Where nature feels like home, in Sembalun Lawang.")}</p></div>
@@ -45,7 +47,7 @@ const views={
  <h3>${T("Cara reservasi","How to book")}</h3><ol class="steps"><li><b>${T("Pilih paket","Choose a package")}</b>${T("Cabin, campervan, atau camping.","Cabin, campervan, or camping.")}</li><li><b>${T("Hubungi kami","Contact us")}</b>${T("Pemesanan dilayani lewat WhatsApp 081973207871.","Bookings are handled on WhatsApp +62 819-7320-7871.")}</li><li><b>${T("Cek ketersediaan","Check availability")}</b>${T("Tentukan tanggal menginap.","Pick the dates of your stay.")}</li><li><b>${T("Konfirmasi dan bayar","Confirm and pay")}</b>${T("Bayar DP untuk mengunci reservasi.","Pay a deposit to secure your booking.")}</li></ol>`,
  rooms:()=>`<h2>${T("Pilih penginapan","Choose your stay")}</h2><p class="note">${T("Harga per malam.","Prices are per night.")}</p>${Object.entries(C.kamar).map(kartu).join("")}
  <h3>${T("Tambahan","Add-ons")}</h3><ul class="price">${Object.values(C.tambahan).map(t=>`<li><b>${L(t,"nama")}</b><span>${rp(t.harga)}</span><small>${L(t,"satuan")[0].toUpperCase()+L(t,"satuan").slice(1)}. ${L(t,"isi")}</small></li>`).join("")}</ul>`,
- media:()=>`<h2>${T("Galeri","Gallery")}</h2><div class="grid">${C.galeri.map((_,i)=>thumb(i)).join("")}</div>
+ media:()=>`<h2>${T("Galeri","Gallery")}</h2>${video()}<div class="grid">${C.galeri.map((_,i)=>thumb(i)).join("")}</div>
  <div class="links">${link("https://instagram.com/ranacampersite","Instagram","@ranacampersite")}${link("https://www.tiktok.com/@ranacampersite","TikTok","@ranacampersite")}</div>`,
  ulas:()=>`<h2>${T("Ulasan tamu","Guest reviews")}</h2>
  <div class="score"><strong>${T("5,0","5.0")}</strong><div><span class="stars" role="img" aria-label="${T("Bintang lima dari lima","Five out of five stars")}">★★★★★</span>${T("10 ulasan Google","10 Google reviews")}</div></div>
@@ -65,6 +67,7 @@ addEventListener("hashchange",render);
 $("#size").onclick=e=>{e.target.setAttribute("aria-expanded",$("#panel").classList.toggle("big"));label()};
 $("#panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
  if(d.go)go(d.go);
+ if("video" in d)t.parentElement.innerHTML=`<iframe src="https://www.tiktok.com/player/v1/${C.video}?autoplay=1&rel=0&description=0&music_info=0" title="${T("Video Rana Campersite di TikTok","Rana Campersite video on TikTok")}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
  if(d.foto)buka(+d.foto);
  if(d.room){S.room=d.room;S.in=S.out="";go("cal")}
  if(d.month){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+ +d.month,1);render()}
@@ -80,7 +83,8 @@ $("#panel").addEventListener("input",e=>{const t=e.target;if(t.id==="name")S.nam
 // galeri layar penuh
 let ke=0,asal;
 function galeri(){const n=C.galeri.length;ke=(ke+n)%n;const g=C.galeri[ke],img=$("#foto");img.src=g.file;img.alt=L(g,"judul");$("#judul").textContent=L(g,"judul");$("#cerita").textContent=L(g,"cerita");$("#urut").textContent=`${ke+1} / ${n}`}
-function buka(i=0){if($("#modal").hidden)asal=document.activeElement;ke=i;galeri();$("#modal").hidden=false;$("#panel").inert=$("#tools").inert=true;$("#close").focus()}
+function buka(i=0){if($(".video iframe"))render(); // hentikan video di belakang galeri
+ if($("#modal").hidden)asal=document.activeElement;ke=i;galeri();$("#modal").hidden=false;$("#panel").inert=$("#tools").inert=true;$("#close").focus()}
 const tutup=()=>{if($("#modal").hidden)return;$("#modal").hidden=true;$("#panel").inert=$("#tools").inert=false;asal?.focus()};
 const geser=n=>{ke+=n;galeri()};
 $("#close").onclick=tutup;$("#prev").onclick=()=>geser(-1);$("#next").onclick=()=>geser(1);
@@ -103,10 +107,11 @@ function label(){
  set("#tilt",flat?T("Lihat 3D","3D view"):T("Lihat 2D","2D view"));set("#dusk",dusk?T("Siang","Day"):T("Senja","Dusk"));set("#rute",T("Rute","Route"));
  set("#prev",T("Sebelumnya","Previous"));set("#next",T("Berikutnya","Next"));set("#close",T("Tutup","Close"));
  aria("#tools",T("Kontrol peta","Map controls"));aria("#modal",T("Galeri Rana","Rana gallery"));
- $(".pin")?.setAttribute("aria-label",T("Lihat Rana dari dekat","See Rana up close"));
+ $(".pin")?.setAttribute("aria-label",T("Rana Campersite, lihat dari dekat","Rana Campersite, see it up close"));
  if(adeganKe>=0)set("#narasi",adegan()[adeganKe][0]);
 }
 $("#lang").onclick=()=>{lang=T("en","id");try{localStorage.setItem("lang",lang)}catch{}label();render()};
+label();render(); // tampilkan panel dulu, supaya tidak kosong kalau peta gagal
 
 if(window.maplibregl){
  const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:C.lokasi,zoom:12.6,pitch:68,bearing:20,maxPitch:80});
@@ -117,11 +122,12 @@ if(window.maplibregl){
   map.addSource("dem",dem);map.addSource("shade",dem);
   map.addLayer({id:"shade",type:"hillshade",source:"shade",paint:{"hillshade-exaggeration":.35}},map.getStyle().layers.find(l=>l.type==="symbol")?.id);
   map.setTerrain({source:"dem",exaggeration:1.4});
-  const pin=document.createElement("div");pin.className="pin";
-  pin.tabIndex=0;pin.setAttribute("role","button");pin.setAttribute("aria-label",T("Lihat Rana dari dekat","See Rana up close"));
+  const pin=document.createElement("button");pin.type="button";pin.className="pin";
+  pin.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 5 3.500 11 3 22h6v-6h6v6h6C20.500 11 17 5 12 2Z"/></svg><span>Rana Campersite</span>`;
+  pin.setAttribute("aria-label",T("Rana Campersite, lihat dari dekat","Rana Campersite, see it up close"));
   const dekat=()=>{map.stop();map.once("moveend",()=>buka(0));map.flyTo({center:C.lokasi,zoom:18,pitch:65,bearing:-30,padding:pad(),duration:3500,essential:true})};
-  pin.onclick=dekat;pin.onkeydown=e=>{if(e.key==="Enter")dekat()};
-  new maplibregl.Marker({element:pin}).setLngLat(C.lokasi).addTo(map);
+  pin.onclick=dekat;
+  new maplibregl.Marker({element:pin,anchor:"bottom",offset:[0,-10]}).setLngLat(C.lokasi).addTo(map);
   home();
  });
  $("#dusk").onclick=()=>{dusk=!dusk;label();
@@ -136,5 +142,4 @@ if(window.maplibregl){
  $("#pusat").onclick=()=>{stopTur();home()};
  $("#tilt").onclick=()=>{flat=!flat;map.easeTo({pitch:flat?0:68});label()};
 }else $("#map").textContent=T("Peta gagal dimuat. Periksa internet lalu muat ulang.","The map failed to load. Check your connection and reload.");
-label();render();
 
