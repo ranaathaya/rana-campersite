@@ -124,6 +124,57 @@ nav button.on{background:var(--ink);color:white}
 .booking-links,.social-links{display:flex;gap:7px}.booking-links a,.social-links a{background:#1f3d3010;padding:7px 10px;border-radius:9px}
 @media(max-width:720px){.external-links{gap:5px;padding-top:7px;font-size:11px}.booking-links a,.social-links a{padding:5px 9px}}
 
+
+/* Clean forest-green visual system */
+:root{--ink:#183d2c;--sun:#7d9b68;--paper:#f7f8f2;--mist:#e9eee5;--full:#a45c50}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:#71866d;color:#20392b}
+#panel{width:354px;top:16px;bottom:16px;padding:17px;background:rgba(248,249,243,.97);border:1px solid #ffffffb8;border-radius:20px;box-shadow:0 16px 48px #10261938;gap:12px}
+#panel>header{min-height:38px;padding-bottom:11px;border-bottom:1px solid #183d2c18}
+#panel>header b{font:22px Gloock,Georgia,serif;color:#183d2c}
+#back{font-size:12px;padding:8px 10px;background:#e8eee5;color:#31533c}
+#body{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:3px 2px}
+#body h1{font:30px Gloock,Georgia,serif;letter-spacing:0;color:#183d2c;margin:4px 0 8px}
+#body h2{font:25px Gloock,Georgia,serif;color:#183d2c;margin:3px 0 10px}
+#body p{color:#526455;line-height:1.55}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;background:#e9eee5;border-radius:13px}
+nav button{padding:10px 2px;border-radius:9px;background:transparent;color:#48604d;font-size:11px;font-weight:700;white-space:nowrap}
+nav button.on{background:#244b35;color:#fff;box-shadow:0 3px 9px #183d2c20}
+button{border-radius:10px;background:#e9eee5;color:#244b35}
+.main{background:#315d3f;color:white;border:0;box-shadow:0 6px 15px #315d3f25;padding:12px}
+.room{border:1px solid #dce5d8;border-left:4px solid #78956b;background:#fff;border-radius:12px;padding:13px;margin-top:7px}
+.room:hover{background:#f0f5ed}
+.card{background:#fff;border:1px solid #e1e8dc;border-radius:14px;padding:14px;margin:8px 0;box-shadow:0 4px 14px #1c3b2810}
+.cal{gap:5px}.cal button{background:#fff;color:#284a34;border-radius:9px;padding:7px 0}
+.cal .pick{background:#78956b;color:#fff}.cal .full{background:#a45c50;color:#fff}
+select,input,textarea{border:1px solid #d6e0d2;border-radius:10px;background:#fff;padding:10px;color:#20392b}
+#tools{top:16px;right:16px;padding:6px;background:#f7f8f2ed;border:1px solid #ffffffb8;border-radius:14px;box-shadow:0 8px 22px #10261926;backdrop-filter:blur(12px)}
+#tools button{font-size:12px;padding:9px 10px;background:#e9eee5;color:#244b35;font-weight:700}
+#narasi{background:#244b35}
+.hero{height:150px;border-radius:13px}
+.google-review{background:#fff;border:1px solid #dfe7dc;border-radius:15px;padding:16px;margin:10px 0}
+.google-score{display:flex;align-items:center;gap:12px}
+.google-score strong{font-size:36px;line-height:1;color:#244b35}
+.google-stars{color:#d49b36;letter-spacing:2px;font-size:17px}
+.google-review a,.social-card a,.booking-row a{color:#315d3f;font-weight:800;text-decoration:none}
+.google-review a:hover,.social-card a:hover,.booking-row a:hover{text-decoration:underline}
+.social-grid{display:grid;gap:9px;margin-top:10px}
+.social-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e1e8dc;border-radius:13px;padding:13px}
+.social-card span{display:block;color:#68766a;font-size:12px;margin-top:2px}
+.booking-row{display:flex;gap:8px;margin-top:12px}
+.booking-row a{flex:1;text-align:center;padding:11px;border-radius:10px;background:#e9eee5}
+@media(max-width:720px){
+ #panel{left:9px;right:9px;bottom:9px;top:auto;width:auto;height:52%;max-height:500px;padding:12px 13px calc(10px + env(safe-area-inset-bottom));gap:8px;border-radius:19px}
+ #panel>header{min-height:30px;padding-bottom:7px}
+ #panel>header b{font-size:19px}
+ #body h1{font-size:26px}#body h2{font-size:22px}
+ nav button{font-size:10px;padding:9px 0}
+ #tools{top:10px;left:10px;right:10px;justify-content:center;gap:4px;padding:5px}
+ #tools button{font-size:10px;padding:7px 8px}
+ #narasi{top:58px;right:10px;font-size:11px}
+ .hero{height:90px}
+}
+@media(max-height:680px) and (min-width:721px){#panel{top:8px;bottom:8px;padding:11px;width:330px}#body h2{font-size:21px}}
+
 </style></head><body>
 <section id="intro"><video src="video.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
 <header><img src="logo.png" alt="Rana Campersite" onerror="this.outerHTML='<b>Rana Campersite</b>'"><button id="peta">Lihat peta</button></header>
@@ -134,12 +185,7 @@ nav button.on{background:var(--ink);color:white}
 <div id="map"></div><div id="narasi" aria-live="polite"></div>
 <div id="tools"><button id="tilt">Lihat 2D</button><button id="tur">Tur udara</button><button id="rute">Rute</button><button id="dusk">Senja</button><button id="spin">Putar</button><button id="home">Ke Rana</button></div>
 <main id="panel"><header><button id="back">Kembali</button><b>Rana Campersite</b></header><div id="body"></div>
-<nav><button data-go="rooms">Penginapan</button><button data-go="cal">Kalender</button><button data-go="promo">Promo</button><button data-go="ulas">Ulasan</button><button data-go="book">Pesan</button></nav>
-<div class="external-links" aria-label="Informasi dan media sosial Rana Campersite">
-  <div class="rating-google"><strong>Google 5,0 ★</strong><span>10 ulasan</span><a href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Baca ulasan Google ↗</a></div>
-  <div class="booking-links"><a href="https://www.agoda.com/id-id/rana-campersite" target="_blank" rel="noopener">Agoda</a><a href="https://www.traveloka.com/id-id/hotel/indonesia/rana-campersite-9000008394707" target="_blank" rel="noopener">Traveloka</a></div>
-  <div class="social-links"><a href="https://instagram.com/ranacampersite" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/ranacampersite" target="_blank" rel="noopener">TikTok</a></div>
-</div>
+<nav><button data-go="rooms">Kamar</button><button data-go="cal">Kalender</button><button data-go="media">Media</button><button data-go="ulas">Ulasan</button><button data-go="book">Pesan</button></nav>
 </main>
 <script src="config.js"></script><script src="availability.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
