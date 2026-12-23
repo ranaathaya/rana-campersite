@@ -197,6 +197,24 @@ select,input,textarea{border:1px solid #d6e0d2;border-radius:10px;background:#ff
  .google-stars{font-size:18px}
 }
 
+
+
+/* Gallery: tampilkan foto utuh, bukan dipaksa memenuhi frame */
+#modal{padding:clamp(10px,3vw,28px);background:rgba(13,30,22,.78);backdrop-filter:blur(5px)}
+#modal figure{width:min(760px,94vw);max-height:92vh;padding:8px;background:#f8f8f2;border:1px solid #ffffffa8;border-radius:20px;box-shadow:0 24px 80px #06150f66;display:flex;flex-direction:column;gap:8px}
+#media{height:auto;min-height:0;max-height:76vh;background:#e9eee5;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#media img,#media video{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#e9eee5}
+#modal figcaption{margin:0;padding:2px 2px 0;min-height:42px;gap:10px}
+#modal figcaption b{font-size:14px;letter-spacing:-.2px}
+#modal figcaption button{padding:9px 13px;border-radius:10px;background:#e7ece3;color:#244b35;font-size:13px}
+@media(max-width:600px){
+ #modal figure{width:100%;padding:7px;border-radius:16px}
+ #media{max-height:72vh}
+ #media img,#media video{max-height:72vh}
+ #modal figcaption b{font-size:12px}
+ #modal figcaption button{padding:8px 10px;font-size:12px}
+}
+
 </style></head><body>
 <section id="intro"><video src="video.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
 <header><img src="logo.png" alt="Rana Campersite" onerror="this.outerHTML='<b>Rana Campersite</b>'"><button id="peta">Lihat peta</button></header>
