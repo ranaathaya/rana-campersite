@@ -12,6 +12,6 @@ Coba: klik dua kali index.html (perlu internet).
 4. Traveloka: cek di TERA atau tanya account manager apakah ada link iCal. Kalau ada, tambahkan di secret yang sama.
 
 Pesanan langsung / WhatsApp: isi manual.json, contoh {"cabin":[["2026-12-30","2027-01-02"]],"kecil":[],"besar":[]}
-(tanggal kedua = hari keluar). Pesanan ini TIDAK otomatis menutup tanggal di OTA, tutup juga di sana.
+(tanggal kedua = hari keluar). Nama paket: cabin, kecil (Standard), comfort, besar (Family), campervan, ground. Pesanan ini TIDAK otomatis menutup tanggal di OTA, tutup juga di sana.
 Sinkron sekitar tiap jam dan bisa terlambat, jadi tetap konfirmasi sebelum menerima pembayaran.
 Foto dan teksnya diatur di config.js (bagian galeri). Tampilan diatur di style.css.
