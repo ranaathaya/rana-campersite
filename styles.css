@@ -115,3 +115,23 @@ footer p { margin: 0; }
   footer { padding: 28px 8%; flex-wrap: wrap; gap: 15px; }
   footer p { order: 3; width: 100%; }
 }
+
+
+/* Interactive 3D mountain hero */
+.hero { overflow: hidden; isolation: isolate; background-image: none; background-color: #263f34; }
+.mountain-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; cursor: grab; touch-action: pan-y; }
+.mountain-scene:active { cursor: grabbing; }
+.hero-shade { z-index: 1; pointer-events: none; background: linear-gradient(90deg,rgba(18,39,31,.78),rgba(18,39,31,.38) 48%,rgba(18,39,31,.06)); }
+.hero-content { z-index: 2; pointer-events: none; }
+.hero-content a { pointer-events: auto; }
+.hero-note,.hero-index { z-index: 2; }
+.scene-hint { position:absolute; z-index:2; right:7.5%; top:35px; color:rgba(255,255,255,.82); font-size:8px; letter-spacing:2px; display:flex; align-items:center; gap:9px; pointer-events:none; }
+.drag-icon { color:#e0a080; font-size:19px; }
+@media(max-width:760px) {
+  .scene-hint { top:22px; right:8%; font-size:7px; }
+  .hero-content { pointer-events:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mountain-scene { display:none; }
+  .hero { background:linear-gradient(120deg,#203b30,#6d806e); }
+}
