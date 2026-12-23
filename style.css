@@ -188,6 +188,9 @@ figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* v9: rapi dan lega */
+.ubah{display:block;width:100%;margin:10px 0 4px;background:none;border:1px solid var(--line);color:var(--gold)}
+#body .stay+.note,#body .stay+.main{margin-top:12px}
+nav button{white-space:nowrap}
 #weather{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
 #weather>span.now{grid-column:1/-1;border:0;border-bottom:1px solid var(--line)}
 #weather>span.now b{font-size:28px}#weather>span.now+span{border-left:0}#weather>span:only-child{grid-column:1/-1}

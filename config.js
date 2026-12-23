@@ -16,9 +16,9 @@ window.CONFIG={
   htm:40000, // tiket masuk per orang per malam; sudah termasuk di paket kemah
   // Titik tujuan sekitar (dari Google Maps): [lintang, bujur]
   dekat:[
-    {nama:"Pos pendakian Rinjani (Resort TNGR)",nama_en:"Rinjani trek registration (TNGR)",titik:[-8.3597287,116.5242955]},
-    {nama:"Gerbang Bukit Pergasingan",nama_en:"Pergasingan Hill trailhead",titik:[-8.3521804,116.5257787]},
-    {nama:"Gerbang Bukit Anak Dara",nama_en:"Anak Dara Hill trailhead",titik:[-8.3680357,116.5371671]}
+    {nama:"Taman Nasional Gunung Rinjani",nama_en:"Mount Rinjani National Park",titik:[-8.3597287,116.5242955]},
+    {nama:"Pendakian Bukit Pergasingan",nama_en:"Pergasingan Hill hike",titik:[-8.3521804,116.5257787]},
+    {nama:"Pendakian Bukit Anak Dara",nama_en:"Anak Dara Hill hike",titik:[-8.3680357,116.5371671]}
   ],
   kamar:{ // unit = jumlah yang tersedia, muat = kapasitas paket
     cabin:{nama:"Cabin",harga:390000,weekend:490000,unit:1,foto:"kamar.jpg",isi:"Kasur besar, kamar mandi dalam, ketel dan teh. Belum termasuk sarapan.",isi_en:"Large bed, private bathroom, kettle and tea. Breakfast not included."},
