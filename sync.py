@@ -1,34 +1,17 @@
-import datetime
-import json
-import os
-import re
-import urllib.request
-
-booked = {"cabin": [], "kecil": [], "besar": []}
-synced_sources = 0
-
-for room in booked:
-    for url in os.environ.get("ICAL_" + room.upper(), "").split():
-        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 RanaCampersiteCalendarSync"})
-        with urllib.request.urlopen(request, timeout=30) as response:
-            calendar = response.read().decode("utf-8")
-        if "BEGIN:VCALENDAR" not in calendar:
-            raise SystemExit("Sumber iCal tidak valid untuk: " + room)
-        synced_sources += 1
-        calendar = calendar.replace("\r\n ", "").replace("\n ", "")
-        for event in calendar.split("BEGIN:VEVENT")[1:]:
-            start = re.search(r"DTSTART(?:;[^:]*)?:(\d{8})", event)
-            end = re.search(r"DTEND(?:;[^:]*)?:(\d{8})", event)
-            if start and end:
-                a, b = start.group(1), end.group(1)
-                booked[room].append([f"{a[:4]}-{a[4:6]}-{a[6:]}", f"{b[:4]}-{b[4:6]}-{b[6:]}"])
-
-with open("manual.json", encoding="utf-8") as file:
-    manual = json.load(file)
-for room, events in manual.items():
-    if room in booked:
-        booked[room].extend(events)
-
-updated = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-with open("availability.js", "w", encoding="utf-8") as file:
-    file.write("window.AVAIL=" + json.dumps({"updated": updated, "sources": synced_sources, "booked": booked}) + ";\n")
+# Ambil kalender iCal dari OTA, tulis availability.js
+import os,re,json,datetime,urllib.request
+booked,ok={},0
+for kamar in ("cabin","kecil","besar"):
+    booked[kamar]=[]
+    # satu link per baris; tambahkan juga tanggal pesanan langsung di manual.json
+    for url in os.environ.get("ICAL_"+kamar.upper(),"").split():
+        req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+        text=urllib.request.urlopen(req,timeout=30).read().decode()  # gagal = berhenti, data lama dipertahankan
+        if "BEGIN:VCALENDAR" not in text: raise SystemExit("Bukan file iCal: "+kamar)
+        ok+=1
+        for ev in text.split("BEGIN:VEVENT")[1:]:
+            a=re.search(r"DTSTART[^:\n]*:(\d{8})",ev); b=re.search(r"DTEND[^:\n]*:(\d{8})",ev)
+            if a and b: booked[kamar].append([f"{x[:4]}-{x[4:6]}-{x[6:]}" for x in (a[1],b[1])])
+for k,v in json.load(open("manual.json")).items(): booked[k]+=v
+now=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds") if ok else None
+open("availability.js","w").write("window.AVAIL="+json.dumps({"updated":now,"booked":booked})+";\n")
