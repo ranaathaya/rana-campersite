@@ -1,4 +1,4 @@
-import maplibregl from "https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.mjs";
+import * as maplibregl from "https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.mjs";
 
 const container = document.getElementById("ranaMap");
 
