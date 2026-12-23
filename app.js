@@ -61,3 +61,19 @@ document.getElementById("bookingForm")?.addEventListener("submit", (event) => {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 });
+
+
+// Small interaction polish for the 3D hero.
+document.querySelectorAll(".stay-card").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    card.style.setProperty("--tilt-x", (y * -3).toFixed(2) + "deg");
+    card.style.setProperty("--tilt-y", (x * 4).toFixed(2) + "deg");
+  });
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--tilt-x", "0deg");
+    card.style.setProperty("--tilt-y", "0deg");
+  });
+});
