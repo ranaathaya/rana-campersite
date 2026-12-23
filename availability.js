@@ -1,1 +1,1 @@
-window.AVAIL={"updated": null, "booked": {"cabin": [], "kecil": [], "besar": []}};
+window.AVAIL={"updated":null,"booked":{"cabin":[],"kecil":[],"besar":[]}};
