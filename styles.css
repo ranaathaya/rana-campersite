@@ -135,3 +135,34 @@ footer p { margin: 0; }
   .mountain-scene { display:none; }
   .hero { background:linear-gradient(120deg,#203b30,#6d806e); }
 }
+
+
+/* MapLibre destination explorer */
+.map-section { background:#e9e9df; padding:100px 7.5% 70px; }
+.map-heading { display:flex; align-items:end; justify-content:space-between; gap:40px; max-width:1250px; margin:0 auto 32px; }
+.map-heading h2 { margin:0; }
+.map-heading h2 em { color:var(--terra); }
+.map-heading > p { max-width:340px; color:var(--muted); font-size:12px; line-height:1.9; margin:0 0 5px; }
+.map-frame { max-width:1250px; height:570px; position:relative; margin:auto; overflow:hidden; background:#d9dfd3; box-shadow:0 20px 55px rgba(32,51,39,.13); }
+#ranaMap { position:absolute; inset:0; }
+.map-overlay-card { position:absolute; z-index:2; left:22px; bottom:22px; width:min(290px,calc(100% - 44px)); background:rgba(249,247,239,.96); padding:22px 23px; box-shadow:0 8px 30px rgba(25,40,30,.14); pointer-events:auto; }
+.map-kicker { font-size:8px; letter-spacing:2px; color:var(--terra); font-weight:700; }
+.map-overlay-card h3 { font:24px var(--serif); color:var(--forest); margin:9px 0 5px; }
+.map-overlay-card p { color:var(--muted); font-size:10px; margin:0 0 15px; }
+.map-overlay-card a { color:var(--forest); font-size:10px; font-weight:700; border-bottom:1px solid #c5cbbf; padding-bottom:5px; }
+.map-tools { position:absolute; z-index:2; right:18px; top:18px; display:flex; gap:8px; }
+.map-tools button { border:0; background:var(--paper); color:var(--forest); box-shadow:0 3px 15px #1d332522; min-width:42px; height:42px; cursor:pointer; font:700 10px var(--sans); padding:0 13px; }
+.map-tools button:hover { background:var(--terra); color:white; }
+.map-footnote { max-width:1250px; margin:13px auto 0; color:#858a7e; font-size:9px; }
+.maplibregl-popup-content { font-family:var(--sans); padding:13px 16px; color:var(--forest); }
+.maplibregl-popup-content strong { font-family:var(--serif); font-size:17px; }
+.rana-map-marker { width:25px; height:25px; border-radius:50% 50% 50% 0; background:var(--terra); border:3px solid white; transform:rotate(-45deg); box-shadow:0 3px 12px #1b2e2466; cursor:pointer; }
+.rana-map-marker:after { content:""; position:absolute; width:7px; height:7px; border-radius:50%; background:white; top:6px; left:6px; }
+@media(max-width:760px) {
+ .map-section { padding:75px 8% 55px; }
+ .map-heading { display:block; }
+ .map-heading > p { margin-top:18px; }
+ .map-frame { height:510px; }
+ .map-overlay-card { left:12px; bottom:12px; padding:17px; }
+ .map-tools { top:12px; right:12px; }
+}
