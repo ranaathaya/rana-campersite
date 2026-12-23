@@ -175,6 +175,28 @@ select,input,textarea{border:1px solid #d6e0d2;border-radius:10px;background:#ff
 }
 @media(max-height:680px) and (min-width:721px){#panel{top:8px;bottom:8px;padding:11px;width:330px}#body h2{font-size:21px}}
 
+
+
+/* Detail ulasan Google: hierarki dan jarak dibuat konsisten */
+.google-review{display:grid;gap:13px;padding:18px;border-radius:16px;background:#fff;border:1px solid #dfe7dc;box-shadow:0 8px 22px #183d2c0b}
+.google-score{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #e8eee5}
+.google-score strong{font:400 42px/1 Gloock,Georgia,serif;color:#244b35;min-width:62px}
+.google-stars{font:700 20px/1.2 Arial,sans-serif;color:#d6a13b;letter-spacing:2px;white-space:nowrap}
+.google-count{display:block;margin-top:4px;color:#718074;font-size:12px}
+.google-review p{margin:0;color:#536457;font-size:14px;line-height:1.55}
+.google-review .google-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 13px;border-radius:10px;background:#244b35;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.google-review .google-link:hover{background:#315d3f;text-decoration:none}
+#body>*{max-width:100%}
+#body h2{margin-bottom:8px}
+#body p{margin-top:4px}
+.social-card{min-height:66px}
+.booking-row a{min-height:42px;display:flex;align-items:center;justify-content:center}
+@media(max-width:720px){
+ .google-review{padding:15px;gap:11px}
+ .google-score strong{font-size:38px}
+ .google-stars{font-size:18px}
+}
+
 </style></head><body>
 <section id="intro"><video src="video.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
 <header><img src="logo.png" alt="Rana Campersite" onerror="this.outerHTML='<b>Rana Campersite</b>'"><button id="peta">Lihat peta</button></header>
