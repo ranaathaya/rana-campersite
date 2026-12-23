@@ -20,8 +20,12 @@ const views={
  <div class="booking-row"><a href="https://www.agoda.com/id-id/rana-campersite" target="_blank" rel="noopener">Agoda ↗</a><a href="https://www.traveloka.com/id-id/hotel/indonesia/rana-campersite-9000008394707" target="_blank" rel="noopener">Traveloka ↗</a></div>`,
  ulas:()=>`<h2>Ulasan tamu</h2>
  <section class="google-review">
-  <p>Lihat ulasan dan pengalaman tamu Rana Campersite langsung di Google.</p>
-  <a href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Lihat ulasan di Google ↗</a>
+  <div class="google-score">
+   <strong>5,0</strong>
+   <div><div class="google-stars" aria-label="Bintang lima dari lima">★★★★★</div><span class="google-count">10 ulasan Google</span></div>
+  </div>
+  <p>Pengalaman tamu Rana Campersite. Baca ulasan lengkap langsung melalui Google.</p>
+  <a class="google-link" href="https://www.google.co.id/travel/hotels/entity/CgsI59yz0oLQ86LRARAB" target="_blank" rel="noopener">Lihat ulasan di Google <span aria-hidden="true">↗</span></a>
  </section>`,
  home:()=>`<img class="hero" src="luar.jpg" alt="Rana Campersite" onerror="this.remove()"><h1>Bermalam di Sembalun, dekat Rinjani</h1><p>Cabin dan tenda di Sembalun Lawang, Lombok Timur.</p><div id="weather">${cuaca}</div><button class="main" data-go="cal">Cek tanggal kosong</button>`,
  rooms:()=>`<h2>Pilih penginapan</h2>`+Object.entries(C.kamar).map(([k,r])=>`<button class="room" data-room="${k}"><b>${r.nama}</b><span>${r.harga}</span></button>`).join(""),
