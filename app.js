@@ -13,7 +13,7 @@ const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const jumlah=v=>Math.max(0,parseInt(v)||0);
 const pesananTambah=()=>Object.entries(C.tambahan).map(([k,t])=>({...t,n:jumlah(S.extra[k])})).filter(t=>t.n);
 function hitung(){const r=C.kamar[S.room],orang=jumlah(S.guests)||1;let malam=0,akhirPekan=0;
- for(let d=new Date(S.in+"T12:00");iso(d)<S.out;d.setDate(d.getDate()+1)){malam++;if(d.getDay()===5||d.getDay()===6)akhirPekan++}
+ for(let d=new Date(S.in+"T12:00");iso(d)<S.out;d.setDate(d.getDate()+1)){malam++;if(d.getDay()===5||d.getDay()===6)akhirPekan++} // weekend = malam Jumat dan Sabtu
  const baris=[];
  if(r.perOrang)baris.push([`${r.nama}, ${orang} orang × ${malam} malam`,r.harga*orang*malam]);
  else if(r.weekend){if(malam-akhirPekan)baris.push([`${r.nama} weekday × ${malam-akhirPekan} malam`,r.harga*(malam-akhirPekan)]);if(akhirPekan)baris.push([`${r.nama} weekend × ${akhirPekan} malam`,r.weekend*akhirPekan])}
@@ -28,15 +28,16 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const thumb=i=>`<button class="thumb" data-foto="${i}" aria-label="Lihat foto: ${C.galeri[i].judul}"><img src="${C.galeri[i].file}" alt="" loading="lazy"></button>`;
 const stay=()=>`<div class="stay"><div>Masuk<b>${tgl(S.in)}</b></div><div>Keluar<b>${tgl(S.out)}</b></div></div>`;
 const link=(url,nama,ket)=>`<a href="${url}" target="_blank" rel="noopener"><b>${nama}</b><span>${ket}</span></a>`;
-const kartu=([k,r])=>`<button class="room" data-room="${k}">${r.foto?`<img src="${r.foto}" alt="">`:""}<div><b>${r.nama}</b><span>${rp(r.harga)}</span>${r.weekend?`<small class="end">Weekend ${rp(r.weekend)}. Harga di atas untuk weekday.</small>`:""}<small>${r.isi}</small></div></button>`;
+const kartu=([k,r])=>`<button class="room" data-room="${k}">${r.foto?`<img src="${r.foto}" alt="">`:""}<div><b>${r.nama}</b><span>${rp(r.harga)}</span>${r.weekend?`<small class="end">Weekend ${rp(r.weekend)}</small>`:""}<small>${r.isi}</small></div></button>`;
 const views={
  home:()=>`<button class="arch" data-foto="0" aria-label="Lihat galeri foto"><img src="luar.jpg" alt="Kabin kayu Rana beratap lengkung"></button>
  <div class="intro"><h1>Pulang ke kabin kayu</h1><p>Tempat alam terasa seperti rumah, di Sembalun Lawang.</p></div>
  <button class="main" data-go="cal">Cek ketersediaan</button>
  <div id="weather">${cuaca}</div>
- <div class="strip">${[2,1,4,7].map(thumb).join("")}</div>`,
+ <div class="strip">${[2,1,4,7].map(thumb).join("")}</div>
+ <h3>Cara reservasi</h3><ol class="steps"><li><b>Pilih paket</b>Cabin, campervan, atau camping.</li><li><b>Hubungi kami</b>Pemesanan dilayani lewat WhatsApp 081973207871.</li><li><b>Cek ketersediaan</b>Tentukan tanggal menginap.</li><li><b>Konfirmasi dan bayar</b>Bayar DP untuk mengunci reservasi.</li></ol>`,
  rooms:()=>`<h2>Pilih penginapan</h2><p class="note">Harga per malam.</p>${Object.entries(C.kamar).map(kartu).join("")}
- <h3>Tambahan</h3><ul class="price">${Object.values(C.tambahan).map(t=>`<li><b>${t.nama}</b><span>${rp(t.harga)}</span><small>${t.satuan[0].toUpperCase()+t.satuan.slice(1)}. ${t.isi}</small></li>`).join("")}</ul>,
+ <h3>Tambahan</h3><ul class="price">${Object.values(C.tambahan).map(t=>`<li><b>${t.nama}</b><span>${rp(t.harga)}</span><small>${t.satuan[0].toUpperCase()+t.satuan.slice(1)}. ${t.isi}</small></li>`).join("")}</ul>`,
  media:()=>`<h2>Galeri</h2><div class="grid">${C.galeri.map((_,i)=>thumb(i)).join("")}</div>
  <div class="links">${link("https://instagram.com/ranacampersite","Instagram","@ranacampersite")}${link("https://www.tiktok.com/@ranacampersite","TikTok","@ranacampersite")}</div>`,
  ulas:()=>`<h2>Ulasan tamu</h2>
@@ -114,3 +115,4 @@ if(window.maplibregl){
  $("#pusat").onclick=()=>{stopTur();home()};
  $("#tilt").onclick=e=>{flat=!flat;map.easeTo({pitch:flat?0:68});e.target.textContent=flat?"Lihat 3D":"Lihat 2D"};
 }else $("#map").textContent="Peta gagal dimuat. Periksa internet lalu muat ulang.";
+
