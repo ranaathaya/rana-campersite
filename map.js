@@ -37,6 +37,15 @@ if(mapContainer){
     new maplibregl.Marker({element:marker,anchor:"bottom"}).setLngLat(ranaLocation).setPopup(popup).addTo(map);
     let loaded=false;
     map.once("load",()=>{
+      try{
+        const dem={type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14};
+        map.addSource("rana-terrain",dem);
+        map.setTerrain({source:"rana-terrain",exaggeration:1.25});
+        map.addSource("rana-hillshade",dem);
+        const firstSymbol=map.getStyle().layers.find(layer=>layer.type==="symbol")?.id;
+        map.addLayer({id:"rana-hillshade",type:"hillshade",source:"rana-hillshade",paint:{"hillshade-exaggeration":0.3}},firstSymbol);
+      }catch(error){console.info("Terrain relief unavailable for this map style.",error);}
+
       loaded=true;
       document.getElementById("mapLoadMessage")?.remove();
       const sources=map.getStyle()?.sources||{};
@@ -65,12 +74,14 @@ if(mapContainer){
     },12000);
     document.getElementById("mapHome")?.addEventListener("click",()=>map.flyTo({center:ranaLocation,zoom:13.8,pitch:58,bearing:-18,duration:1500}));
     document.getElementById("focusRana")?.addEventListener("click",()=>map.flyTo({center:ranaLocation,zoom:15,pitch:62,bearing:-25,duration:1800}));
-    let is3D=true;
+    let is3D=true, dusk=false, spinTimer=null;
     document.getElementById("mapTilt")?.addEventListener("click",(event)=>{
       is3D=!is3D;
       map.easeTo({pitch:is3D?58:0,bearing:is3D?-18:0,duration:1000});
       event.currentTarget.textContent=is3D?"3D VIEW":"2D VIEW";
     });
+    document.getElementById("mapDusk")?.addEventListener("click",event=>{dusk=!dusk;event.currentTarget.textContent=dusk?"DAYLIGHT":"SENJA";map.setSky({"sky-color":dusk?"#29345f":"#8ec5ea","horizon-color":dusk?"#f0a078":"#eaf4f8","fog-color":dusk?"#b96d5c":"#dfe9ec","sky-horizon-blend":0.6,"horizon-fog-blend":0.5});map.getCanvas().style.filter=dusk?"sepia(.28) saturate(1.25) brightness(.82)":"";});
+    document.getElementById("mapSpin")?.addEventListener("click",event=>{if(spinTimer){clearInterval(spinTimer);spinTimer=null;event.currentTarget.textContent="PUTAR";}else{spinTimer=setInterval(()=>map.setBearing(map.getBearing()+0.25),45);event.currentTarget.textContent="STOP";}});
     window.addEventListener("resize",()=>map.resize());
     if("ResizeObserver" in window) new ResizeObserver(()=>map.resize()).observe(mapContainer);
   }).catch(error=>{
