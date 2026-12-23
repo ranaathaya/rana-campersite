@@ -1,22 +1,55 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rana Campersite, Sembalun</title>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1c2b4a;color:#fff;font:15px/1.4 "Bricolage Grotesque",sans-serif}
+*{box-sizing:border-box}
+:root{--forest:#173d2b;--leaf:#b7d6a1;--cream:#f7f4eb;--glass:rgba(12,29,25,.72)}
+html,body{margin:0;height:100%;overflow:hidden;background:#1c2b4a;color:#fff;font:15px/1.45 "Bricolage Grotesque",sans-serif}
 canvas{position:fixed;inset:0;touch-action:none}
 h1,h2{font-family:Gloock,serif;font-weight:400;margin:0;text-shadow:0 2px 18px #0008}
-header{position:fixed;left:5vw;right:5vw;top:18px;pointer-events:none}h1{font-size:clamp(34px,7vw,84px);line-height:1}
+header{position:fixed;z-index:2;left:4vw;right:4vw;top:18px;pointer-events:none;display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+header .intro{max-width:min(610px,65vw)}
+header h1{font-size:clamp(34px,6vw,76px);line-height:.98;max-width:560px}
+header p{max-width:520px;margin:12px 0 0;color:#f6f4ec;text-shadow:0 2px 12px #000}
+header .brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e3e9dc;margin-bottom:12px;font-weight:700}
+header .toplink{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid #ffffff70;background:rgba(10,30,24,.62);backdrop-filter:blur(12px);border-radius:99px;padding:10px 16px;font-weight:700;white-space:nowrap}
 a{color:#fff;pointer-events:auto}
-#bawah{position:fixed;left:5vw;right:5vw;bottom:calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center}
-button,input{font:inherit;border-radius:99px;border:1px solid #fff6;background:#0b1626cc;color:#fff;padding:10px 16px;color-scheme:dark}
-button{cursor:pointer}button.on,.utama{background:#f6a623;color:#1a1206;border-color:#f6a623}
-:focus-visible{outline:3px solid #f6a623}
+#bawah{position:fixed;z-index:2;left:4vw;right:4vw;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;pointer-events:none}
+#bawah>*{pointer-events:auto}
+#bawah label{width:min(360px,100%);padding:9px 16px 7px;border:1px solid #ffffff55;border-radius:16px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 12px 34px #0003}
+#bawah label span{display:block;font-size:12px;color:#f2e9d4;margin-bottom:3px}
+button,input{font:inherit;border-radius:99px;border:1px solid #ffffff65;background:rgba(9,26,23,.78);color:#fff;padding:10px 16px;color-scheme:dark}
+button{cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+button:hover{border-color:var(--leaf);transform:translateY(-1px)}
+button.on,.utama{background:var(--leaf);color:#183322;border-color:var(--leaf);font-weight:700}
+:focus-visible{outline:3px solid #d5edb9;outline-offset:3px}
 #pilih{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-label{width:min(420px,100%);text-align:center}#jam{width:100%;padding:0;accent-color:#f6a623}
-#kartu{position:fixed;right:4vw;top:50%;transform:translateY(-50%);width:300px;background:#0b1626e6;border-radius:22px;padding:14px;display:grid;gap:8px}
-#kartu[hidden]{display:none}#kartu img{width:100%;height:150px;object-fit:cover;border-radius:14px}
-@media(max-width:700px){#kartu{left:12px;right:12px;width:auto;top:auto;bottom:12px;transform:none;z-index:2}#kartu img{height:110px}}
+#pilih button{background:rgba(10,28,23,.72);backdrop-filter:blur(10px);min-width:105px}
+#pilih button.on{background:var(--leaf);color:#183322}
+#jam{width:100%;padding:0;accent-color:var(--leaf)}
+#kartu{position:fixed;z-index:3;right:4vw;top:50%;transform:translateY(-50%);width:min(320px,calc(100vw - 32px));background:rgba(248,247,240,.96);color:#20352a;border:1px solid #fff;border-radius:22px;padding:14px;display:grid;gap:9px;box-shadow:0 22px 70px #0005;backdrop-filter:blur(16px)}
+#kartu h2{color:#20352a;text-shadow:none;font-size:25px}
+#kartu img{width:100%;height:158px;object-fit:cover;border-radius:14px}
+#kartu label{width:100%;display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;text-align:left;font-size:13px;color:#405448}
+#kartu input{min-width:0;width:100%;background:#fff;color:#20352a;border:1px solid #d8dfd5;border-radius:10px;padding:9px}
+#kartu .utama{background:var(--forest);color:#fff;border-color:var(--forest)}
+#kartu #tutup{background:#edf0e8;color:#314438;border-color:#dce3d8}
+#status{font-size:12px;color:#52665a}
+@media(max-width:700px){
+ header{left:18px;right:18px;top:14px;align-items:flex-start}
+ header .intro{max-width:calc(100vw - 36px)}
+ header .brand{font-size:10px;margin-bottom:8px}
+ header h1{font-size:clamp(34px,10vw,52px);max-width:340px}
+ header p{font-size:12px;max-width:300px;margin-top:8px}
+ header .toplink{font-size:12px;padding:8px 11px}
+ #bawah{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));gap:8px}
+ #bawah label{width:min(300px,100%);padding:7px 12px 5px}
+ #pilih{gap:6px}
+ #pilih button{font-size:12px;padding:9px 12px;min-width:0}
+ #kartu{left:12px;right:12px;top:auto;bottom:12px;transform:none;width:auto;max-height:58vh;overflow:auto;padding:12px}
+ #kartu img{height:100px}
+}
 </style></head><body>
-<header><h1>Bermalam di bawah Rinjani</h1><p>Rana Campersite, Sembalun. Geser untuk memutar, ketuk tenda untuk memilih. <a href="peta.html">Buka peta dan galeri</a></p></header>
+<header><div class="intro"><div class="brand">Rana Campersite · Sembalun</div><h1>Bermalam di bawah Rinjani</h1><p>Geser untuk melihat area, pilih cabin untuk melihat detail, dan atur suasana dari senja hingga pagi.</p></div><a class="toplink" href="peta.html">⌖ Buka peta &amp; galeri</a></header>
 <div id="bawah"><label><span id="waktu"></span><input id="jam" type="range" min="0" max="100" value="12" aria-label="Geser waktu"></label><div id="pilih"></div></div>
 <aside id="kartu" hidden><img id="foto" alt=""><h2 id="nama"></h2><div id="harga"></div>
 <label>Masuk <input type="date" id="masuk"></label><label>Keluar <input type="date" id="keluar"></label><div id="status" aria-live="polite"></div>
