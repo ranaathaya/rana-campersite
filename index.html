@@ -24,6 +24,7 @@ small{font-size:12px}
 .pin{width:20px;height:20px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
 @media(max-width:720px){#panel{left:0;right:0;bottom:0;top:auto;width:auto;height:68%;border-radius:14px 14px 0 0;padding:12px 14px calc(10px + env(safe-area-inset-bottom));gap:6px}h1{font-size:27px}}
 @media(max-height:700px){#panel{height:auto;top:8px;font-size:13px;line-height:1.25}@media(max-width:720px){#panel{top:14%}}.cal button{padding:3px 0}.room{padding:8px}select,input{padding:5px}}
+
 :root{--ink:#0f2730;--paper:#ffffffd9;--sun:#f6a623;--mist:#0f27300f}
 #panel{backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid #fff9;border-radius:24px;box-shadow:0 24px 60px #0719204d;width:380px}
 button{border-radius:12px;transition:background .2s,transform .1s}button:active{transform:scale(.97)}
@@ -41,11 +42,41 @@ select,input{border-radius:12px;background:#fff}
 @media(max-width:720px){#panel{width:auto;border-radius:24px 24px 0 0}h1{font-size:28px}.hero{display:none}}
 @media(max-height:700px){.hero{display:none}#weather{margin:4px 0}}
 @media(prefers-reduced-motion:reduce){.pin{animation:none}button{transition:none}}
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;color:#fff;background:linear-gradient(#173b4a,#0f2730)}
+#intro[hidden]{display:none}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro div{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:24px;width:100%;height:100%;justify-content:center;background:#07192066}
+#intro img{max-width:min(70vw,340px);max-height:45vh}
+#intro .main{width:auto;padding:15px 36px;color:var(--ink);border-radius:99px}
+nav{grid-template-columns:repeat(5,1fr)}nav button{padding:8px 2px;font-size:12px}
+.card{background:linear-gradient(135deg,#fff,#fff1d6);border-radius:18px;padding:16px;margin:10px 0}
+textarea{width:100%;font:inherit;border:1px solid #c5d0d4;border-radius:12px;padding:8px;resize:none;margin-top:6px}
+#modal{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#071920b3;padding:16px}#modal[hidden]{display:none}
+#modal figure{margin:0;background:#fff;border-radius:22px;padding:10px;width:min(560px,100%);animation:pop .35s ease-out}
+#media{height:min(60vh,380px);display:grid;place-items:center;background:var(--mist);border-radius:14px;overflow:hidden;text-align:center}
+#media>*{width:100%;height:100%;object-fit:contain}
+figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.pin{cursor:pointer;width:28px;height:28px}
+:root{--ink:#1f3d30;--sun:#b9603f;--paper:#f7f3eae6;--mist:#1f3d3014;--full:#6b6f6c}
+body{background:#5f7d68}
+.main{background:linear-gradient(100deg,#c56a45,#9f4a2d);color:#fff;box-shadow:0 8px 20px #9f4a2d55}
+#intro .main{color:#fff}
+#intro{background:linear-gradient(#2f5a45,#14291f)}#intro div{background:#10241a70}
+nav button.on{background:var(--ink);color:#fff}
+.cal .pick{background:var(--sun);color:#fff}
+.room:hover{background:#f3ded3}.card{background:linear-gradient(135deg,#fff,#f3ded3)}
+#modal{background:#10241ac0}
+.pin{box-shadow:0 0 0 0 #b9603faa}@keyframes ping{to{box-shadow:0 0 0 22px #b9603f00}}
+h1,h2{color:var(--ink)}#intro h1{color:#fff}
 </style></head><body>
+<section id="intro"><video src="video.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+<div><img src="logo.png" alt="Rana Campersite" onerror="this.outerHTML='<h1>Rana Campersite</h1>'"><button class="main" id="start">Pesan sekarang</button></div></section>
+<div id="modal" role="dialog" aria-label="Galeri Rana" hidden><figure><div id="media"></div><figcaption><button id="close">Tutup</button><b>Rana Campersite</b><button id="next">Berikutnya</button></figcaption></figure></div>
 <div id="map"></div>
 <div id="tools"><button id="tilt">Lihat 2D</button><button id="dusk">Senja</button><button id="spin">Putar</button><button id="home">Ke Rana</button></div>
 <main id="panel"><header><button id="back">Kembali</button><b>Rana Campersite</b></header><div id="body"></div>
-<nav><button data-go="rooms">Penginapan</button><button data-go="cal">Kalender</button><button data-go="book">Pesan</button></nav></main>
+<nav><button data-go="rooms">Penginapan</button><button data-go="cal">Kalender</button><button data-go="promo">Promo</button><button data-go="ulas">Ulasan</button><button data-go="book">Pesan</button></nav></main>
 <script src="config.js"></script><script src="availability.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
 <script src="app.js"></script></body></html>
