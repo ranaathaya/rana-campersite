@@ -33,6 +33,7 @@ header div{display:flex;gap:6px}
 #brand span{font-size:12px;font-weight:400;color:var(--soft)}
 #back,#size{font-size:13px;padding:8px 12px}
 #size{display:none}
+#lang{font-size:13px;min-width:44px;padding-inline:8px;background:none;border:1px solid var(--line);color:var(--gold)}
 #body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--pad);scrollbar-width:thin;scrollbar-color:var(--raise) transparent}
 nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border-top:1px solid var(--line)}
 nav button{background:none;min-height:var(--ctl);padding:0;font-size:12px;color:var(--soft)}
@@ -144,6 +145,9 @@ figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
   #brand b{font-size:20px}
   #back,#size{padding:8px 10px}
   #size{display:inline-block}
+  header div{gap:4px}
+  #back,#size,#lang{font-size:12px;padding-inline:8px}
+  #brand span{display:none}
   h1{font-size:31px}h2{font-size:27px}
   .arch{height:150px;margin-bottom:10px}
   .big .arch{height:320px}
@@ -164,5 +168,11 @@ figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
 @media(max-height:700px) and (min-width:721px){
   header{min-height:60px;padding-block:8px}
   .arch{height:170px;margin-bottom:10px}
+}
+@media(max-width:380px){
+  header{padding-inline:10px}
+  #brand b{font-size:17px}
+  #back,#size,#lang{font-size:11px;padding-inline:6px}
+  #lang{min-width:34px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
