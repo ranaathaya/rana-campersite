@@ -41,11 +41,9 @@ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border-
 nav button{background:none;min-height:var(--ctl);padding:0;font-size:12px;color:var(--soft)}
 nav button.on,nav button.on:hover:not(:disabled){background:var(--raise);color:var(--gold)}
 
-/* Beranda: foto dibingkai lengkung atap kabin */
-.arch{display:block;height:clamp(170px,25vh,320px);aspect-ratio:5/6;max-width:100%;padding:0;margin:0 auto 14px;overflow:hidden;border-radius:0;background:none;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62C3 30 27 8 50 0C73 8 97 30 100 62V100Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62C3 30 27 8 50 0C73 8 97 30 100 62V100Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+/* Beranda: foto asli, tanpa bingkai bentuk */
+.arch,.arch:hover:not(:disabled){display:block;width:100%;height:clamp(200px,36vh,360px);padding:0;margin-bottom:16px;overflow:hidden;background:none}
+.arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 68%}
 .intro{text-align:center}
 #weather{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:18px;border-block:1px solid var(--line);text-align:center}
 #weather>span:only-child{border:0}
@@ -161,7 +159,7 @@ figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
   #back,#size,#lang{font-size:12px;padding-inline:8px}
   #brand span{display:none}
   h1{font-size:31px}h2{font-size:27px}
-  .arch{height:150px;margin-bottom:10px}
+  .arch{height:165px;margin-bottom:12px}
   .big .arch{height:320px}
   #tools{left:var(--gap);justify-content:space-between}
   #tools button{flex:1;font-size:12px;padding:8px 4px}
@@ -174,12 +172,12 @@ figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
 @media(max-width:720px) and (max-height:700px){
   :root{--sheet:64%}
   :root{--pad:14px}
-  .arch{height:105px}
+  .arch{height:130px}
   .intro p{display:none}
 }
 @media(max-height:700px) and (min-width:721px){
   header{min-height:60px;padding-block:8px}
-  .arch{height:170px;margin-bottom:10px}
+  .arch{height:200px;margin-bottom:12px}
 }
 @media(max-width:380px){
   header{padding-inline:10px}

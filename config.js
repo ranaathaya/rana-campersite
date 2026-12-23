@@ -14,6 +14,12 @@ window.CONFIG={
   ],
   // Harga dalam rupiah per malam (dari highlight Pricelist Instagram)
   htm:40000, // tiket masuk per orang per malam; sudah termasuk di paket kemah
+  // Titik tujuan sekitar (dari Google Maps): [lintang, bujur]
+  dekat:[
+    {nama:"Pos pendakian Rinjani (Resort TNGR)",nama_en:"Rinjani trek registration (TNGR)",titik:[-8.3597287,116.5242955]},
+    {nama:"Gerbang Bukit Pergasingan",nama_en:"Pergasingan Hill trailhead",titik:[-8.3521804,116.5257787]},
+    {nama:"Gerbang Bukit Anak Dara",nama_en:"Anak Dara Hill trailhead",titik:[-8.3680357,116.5371671]}
+  ],
   kamar:{ // unit = jumlah yang tersedia, muat = kapasitas paket
     cabin:{nama:"Cabin",harga:390000,weekend:490000,unit:1,foto:"kamar.jpg",isi:"Kasur besar, kamar mandi dalam, ketel dan teh. Belum termasuk sarapan.",isi_en:"Large bed, private bathroom, kettle and tea. Breakfast not included."},
     kecil:{nama:"Standard Camp",harga:150000,muat:2,unit:1,isi:"2 orang, sudah termasuk tiket masuk.",isi_en:"2 guests, entry ticket included."},
