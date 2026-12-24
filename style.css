@@ -254,3 +254,11 @@ header{padding-block:8px}
 #brand img{width:44px;height:44px}
 @media(max-width:720px){#brand img{width:42px;height:42px}}
 #ring{transform:translateZ(calc(var(--w)*-1.35)) rotateX(-4deg)}
+/* tema hutan */
+:root{--bg:#102619;--surface:#1a3826;--raise:#2a5338;--line:#d9ecc926;--soft:#bdd1b2;--gold:#e3b65f;--gold-hi:#efcb80}
+#panel{background:linear-gradient(175deg,#1a3d28,#0e2016 70%)}
+nav{background:#0e2016}
+#tools{background:#102619ee}
+.titik,.titik:hover:not(:disabled){min-height:32px;margin:0;padding:4px 12px;border-radius:99px;background:#f3f6e8;color:#14301d;border:2px solid #2f6b3a;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 14px #0006}
+.maplibregl-popup-content{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--bg);color:var(--text)}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:var(--bg)}

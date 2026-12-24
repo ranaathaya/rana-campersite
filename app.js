@@ -134,15 +134,39 @@ function label(){
 $("#lang").onclick=()=>{lang=T("en","id");try{localStorage.setItem("lang",lang)}catch{}label();render()};
 label();render(); // tampilkan panel dulu, supaya tidak kosong kalau peta gagal
 
+// warna alam: ketinggian diberi warna sawah, hutan, lalu batuan puncak
+function hutan(map){
+ const cat=(id,k,v)=>{try{map.setPaintProperty(id,k,v)}catch(e){}};
+ const lapis=map.getStyle().layers;
+ lapis.forEach(l=>{const i=l.id;
+  if(l.type==="background")cat(i,"background-color","#8fb46a");
+  else if(l.type==="fill"){if(/water/.test(i))cat(i,"fill-color","#4f9aa8");else if(/wood|forest/.test(i)){cat(i,"fill-color","#2f6b3a");cat(i,"fill-opacity",.8)}else if(/grass|park|landcover|landuse/.test(i))cat(i,"fill-color","#7fae5a")}
+  else if(l.type==="line"&&/water/.test(i))cat(i,"line-color","#4f9aa8");
+  else if(l.type==="symbol"){cat(i,"text-color","#14301d");cat(i,"text-halo-color","#f3f6e8")}});
+ try{map.addSource("warna",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14});
+  map.addLayer({id:"tinggi",type:"color-relief",source:"warna",paint:{"color-relief-opacity":.85,"color-relief-color":["interpolate",["linear"],["elevation"],0,"#a9c778",900,"#8db862",1200,"#6f9f4c",1500,"#3f7d3c",2000,"#245c33",2500,"#1c4a2e",2900,"#5d6b3f",3300,"#8a7a5c",3726,"#d6cdbb"]}},lapis.find(l=>l.type==="line")?.id)}catch(e){}
+}
 if(window.maplibregl){
- const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:C.lokasi,zoom:12.6,pitch:68,bearing:20,maxPitch:80});
+ const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:C.lokasi,zoom:12.6,pitch:70,bearing:-125,maxPitch:80});
  const pad=()=>innerWidth>720?{left:408}:{bottom:innerHeight*.58};
- const home=()=>map.flyTo({center:C.lokasi,zoom:13,pitch:68,bearing:20,padding:pad()});
+ const home=()=>map.flyTo({center:C.lokasi,zoom:12.6,pitch:70,bearing:-125,padding:pad()});
  map.on("load",()=>{
   const dem={type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"Terrain Tiles (AWS)"};
   map.addSource("dem",dem);map.addSource("shade",dem);
   map.addLayer({id:"shade",type:"hillshade",source:"shade",paint:{"hillshade-exaggeration":.35}},map.getStyle().layers.find(l=>l.type==="symbol")?.id);
-  map.setTerrain({source:"dem",exaggeration:1.4});
+  map.setTerrain({source:"dem",exaggeration:1.6});
+  hutan(map);
+  map.setSky({"sky-color":"#7fb8e0","horizon-color":"#e8f2e4","fog-color":"#b9d1ba","sky-horizon-blend":.6,"horizon-fog-blend":.5});
+  map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
+  // titik sekitar yang bisa diketuk
+  [{nama:"Puncak Rinjani 3.726 m",nama_en:"Rinjani summit 3,726 m",titik:[-8.4111,116.4573]},...C.dekat].forEach(p=>{
+   const t=document.createElement("button");t.type="button";t.className="titik";t.textContent=L(p,"nama");
+   t.onclick=e=>{e.stopPropagation();stopTur();const at=[p.titik[1],p.titik[0]];
+    const isi=document.createElement("div");isi.innerHTML=`<b>${L(p,"nama")}</b><a href="https://www.google.com/maps/dir/?api=1&origin=${C.lokasi[1]},${C.lokasi[0]}&destination=${p.titik}" target="_blank" rel="noopener">${T("Buka rute","Open route")} ↗</a>`;
+    document.querySelectorAll(".maplibregl-popup").forEach(x=>x.remove());
+    new maplibregl.Popup({offset:22,closeButton:false}).setLngLat(at).setDOMContent(isi).addTo(map);
+    map.flyTo({center:at,zoom:14,pitch:70,padding:pad(),duration:2500,essential:true})};
+   new maplibregl.Marker({element:t,anchor:"bottom"}).setLngLat([p.titik[1],p.titik[0]]).addTo(map)});
   const pin=document.createElement("button");pin.type="button";pin.className="pin";
   pin.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 5 3.500 11 3 22h6v-6h6v6h6C20.500 11 17 5 12 2Z"/></svg><span>Rana Campersite</span>`;
   pin.setAttribute("aria-label",T("Rana Campersite, lihat dari dekat","Rana Campersite, see it up close"));
