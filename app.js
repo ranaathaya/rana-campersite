@@ -118,7 +118,7 @@ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lokasi[1]}&longitude=
 // Peta 3D: OpenFreeMap (peta) + Terrain Tiles AWS (ketinggian), tanpa API key
 // malam otomatis pukul 17.00–06.00 WITA, langsung saat halaman dibuka
 const jamRana=(new Date().getUTCHours()+8)%24;
-const tema=m=>{document.documentElement.classList.toggle("malam",m);$('meta[name="theme-color"]').content=m?"#0f2318":"#f7f1e6"};
+const tema=m=>{document.documentElement.classList.toggle("malam",m);$('meta[name="theme-color"]').content=m?"#151917":"#ffffff"};
 tema(jamRana>=17||jamRana<6);
 let flat=false,dusk=false,jeda=[],adeganKe=-1;
 const adegan=()=>[[T("Puncak Rinjani, 3.726 meter","Rinjani summit, 3,726 metres"),[116.4575,-8.4114],12.8,20],[T("Lembah Sembalun","Sembalun Valley"),C.lokasi,12.5,110],["Rana Campersite",C.lokasi,16.5,220]];
@@ -190,8 +190,6 @@ if(window.maplibregl){
     new maplibregl.Popup({offset:22,closeButton:false}).setLngLat(at).setDOMContent(isi).addTo(map);
     map.flyTo({center:at,zoom:14,pitch:70,padding:pad(),duration:2500,essential:true})};
    new maplibregl.Marker({element:t,anchor:"bottom"}).setLngLat([p.titik[1],p.titik[0]]).addTo(map)});
-  let disentuh=false;["mousedown","touchstart","wheel"].forEach(x=>map.once(x,()=>disentuh=true));
-  home();map.once("idle",()=>{if(!disentuh)home()});
   const pin=document.createElement("button");pin.type="button";pin.className="pin";
   pin.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 5 3.500 11 3 22h6v-6h6v6h6C20.500 11 17 5 12 2Z"/></svg><span>Rana Campersite</span>`;
   pin.setAttribute("aria-label",T("Rana Campersite, lihat dari dekat","Rana Campersite, see it up close"));
@@ -212,7 +210,20 @@ if(window.maplibregl){
    orbit.hidden=false;jalan();map.stop();map.flyTo({center:C.lokasi,zoom:17,pitch:60,bearing:-30,padding:pad(),offset:[0,130],duration:1800,essential:true})};
   pin.onclick=dekat;
   new maplibregl.Marker({element:pin,anchor:"bottom",offset:[0,-10]}).setLngLat(C.lokasi).addTo(map);
-  home();
+  // pandangan awal = tombol "Ke Rana". Tinggi gunung dimuat belakangan, jadi posisi dihitung ulang
+  // tiap peta selesai memuat, sampai hasilnya tetap atau pengunjung mulai menyentuh peta
+  let disentuh=false,lalu=null,kali=0;
+  const sentuh=()=>{disentuh=true};
+  ["pointerdown","touchstart","wheel","keydown"].forEach(x=>$("#map").addEventListener(x,sentuh,{capture:true,passive:true}));
+  $("#tools").addEventListener("click",e=>{if(e.isTrusted)sentuh()}); // klik otomatis mode malam tidak dihitung
+  const rapikan=()=>{
+   if(disentuh){map.off("idle",rapikan);return}
+   home();kali++;
+   const c=map.getCenter(),kini=[map.getZoom(),c.lng,c.lat];
+   if(kali>=8||(lalu&&kini.every((v,i)=>Math.abs(v-lalu[i])<[.02,.0005,.0005][i])))map.off("idle",rapikan);
+   else map.triggerRepaint();
+   lalu=kini};
+  home();map.on("idle",rapikan);
   const jam=(new Date().getUTCHours()+8)%24;if(jam>=17||jam<6)$("#dusk").click();
  });
  $("#dusk").onclick=()=>{dusk=!dusk;tema(dusk);label();

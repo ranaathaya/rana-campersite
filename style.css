@@ -1,19 +1,14 @@
-/* Hijau hutan gelap, dengan emas dari daftar harga Rana */
+/* Warna diambil dari logo dan cabin Rana */
 :root{
-  color-scheme:dark;
-  --bg:#0d1c13;--surface:#152a1d;--raise:#1f3a29;--line:#e6f0e21f;
-  --text:#eef2e9;--soft:#a9bcab;--gold:#d8b26a;--gold-hi:#e6c583;--on-gold:#1a1607;--warn:#f0a595;
   --r:12px;--r-lg:20px;--pad:20px;--gap:16px;--ctl:44px;--panel:384px;--sheet:58%;
-  --serif:"Cormorant Garamond",Georgia,serif;
-  --sans:Manrope,system-ui,sans-serif
+  --sans:"DM Sans",system-ui,sans-serif
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden}
 body{font:14px/1.55 var(--sans);color:var(--text);background:var(--bg)}
 #map{position:fixed!important;inset:0}
-.maplibregl-canvas{filter:saturate(.85) brightness(.78) sepia(.12) hue-rotate(28deg)}
-h1,h2{margin:0;font-family:var(--serif);font-weight:700;font-variant-numeric:lining-nums;color:var(--text);line-height:1.1;text-wrap:balance}
-h1{font-size:36px}h2{font-size:30px;margin-bottom:12px}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.015em;font-variant-numeric:lining-nums;color:var(--text);line-height:1.1;text-wrap:balance}
+h1{font-size:28px}h2{font-size:22px;margin-bottom:12px}
 h2+.note{margin:-4px 0 12px}
 p{margin:8px 0;color:var(--soft)}
 a{color:var(--gold)}
@@ -31,7 +26,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 #brand,#brand:hover:not(:disabled){background:none;padding:0;text-align:left;line-height:1.25}
 #brand span,#brand b{white-space:nowrap}
 header div{display:flex;gap:6px}
-#brand b{display:block;font:700 23px var(--serif)}
+#brand b{display:block;font:700 23px var(--sans)}
 #brand span{font-size:12px;font-weight:400;color:var(--soft)}
 #back,#size{font-size:13px;padding:8px 12px}
 #size{display:none}
@@ -93,7 +88,7 @@ select,input{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;
 .stay div{padding:10px 14px;font-size:12px;color:var(--soft)}
 .stay div+div{border-left:1px solid var(--line)}
 .stay b{display:block;font-size:14px;color:var(--text)}
-h3{margin:24px 0 8px;font:700 22px var(--serif);color:var(--text)}
+h3{margin:24px 0 8px;font:700 16px var(--sans);color:var(--text)}
 .room .end{color:var(--gold);font-weight:600}
 .price,.steps{margin:0;padding:0;list-style:none}
 .price li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -139,7 +134,7 @@ h3{margin:24px 0 8px;font:700 22px var(--serif);color:var(--text)}
 #modal[hidden]{display:none}
 #modal figure{margin:0;width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 #foto{display:block;width:100%;height:min(64vh,640px);object-fit:contain;touch-action:pan-y}
-figcaption b{display:block;font:700 26px var(--serif)}
+figcaption b{display:block;font:700 26px var(--sans)}
 figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
 .ctrl{display:flex;align-items:center;gap:16px;font-size:13px;font-variant-numeric:tabular-nums}
 #modal button{background:var(--raise);color:var(--text);font-size:13px}
@@ -158,7 +153,7 @@ figcaption span{display:block;min-height:3em;font-size:14px;color:var(--soft)}
   header div{gap:4px}
   #back,#size,#lang{font-size:12px;padding-inline:8px}
   #brand span{display:none}
-  h1{font-size:31px}h2{font-size:27px}
+  h1{font-size:24px}h2{font-size:20px}
   .arch{height:165px;margin-bottom:12px}
   .big .arch{height:320px}
   #tools{left:var(--gap);justify-content:space-between}
@@ -207,9 +202,9 @@ nav button{white-space:nowrap}
 #weather>span.now b{font-size:28px}#weather>span.now+span{border-left:0}#weather>span:only-child{grid-column:1/-1}
 #map:not(.maplibregl-map){display:grid;place-content:start center;padding:88px 20px;text-align:center}
 @media(max-width:720px){header{touch-action:none}}
-:root{--bg:#0f1a14;--surface:#17251c;--raise:#22352a;--line:#ffffff14;--panel:420px;--pad:24px;--r:14px;--r-lg:24px}
-h1{font-size:40px;letter-spacing:-.01em}h3{margin:28px 0 8px;font-size:21px}
-.intro{text-align:left}.intro p{margin:6px 0 0;font-size:13px;letter-spacing:.04em}
+:root{--panel:420px;--pad:24px;--r:14px;--r-lg:24px}
+h3{margin:28px 0 8px;font-size:16px}
+.intro{text-align:left}.intro p{margin:4px 0 0;font-size:14px}
 .arch,.arch:hover:not(:disabled){height:clamp(210px,34vh,340px);border-radius:18px}
 .wx{display:block;margin-top:20px;padding:4px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;text-align:center}
 .wx:hover{border-color:var(--gold)}.wx #weather{margin:0;border:0}.wx em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
@@ -221,7 +216,6 @@ nav{padding:8px 8px 10px}
   #panel{border-radius:24px 24px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
   #tools{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px))}
   #narasi{right:10px;top:68px}
-  h1{font-size:30px}
   .arch,.arch:hover:not(:disabled){height:150px}
   .big .arch,.big .arch:hover:not(:disabled){height:300px}
   .main,.main:hover:not(:disabled){margin-top:12px}
@@ -254,57 +248,45 @@ header{padding-block:8px}
 #brand img{width:44px;height:44px}
 @media(max-width:720px){#brand img{width:42px;height:42px}}
 #ring{transform:translateZ(calc(var(--w)*-1.35)) rotateX(-4deg)}
-/* tema hutan */
-:root{--bg:#102619;--surface:#1a3826;--raise:#2a5338;--line:#d9ecc926;--soft:#bdd1b2;--gold:#e3b65f;--gold-hi:#efcb80}
-#panel{background:linear-gradient(175deg,#1a3d28,#0e2016 70%)}
-nav{background:#0e2016}
-#tools{background:#102619ee}
-.titik,.titik:hover:not(:disabled){min-height:32px;margin:0;padding:4px 12px;border-radius:99px;background:#f3f6e8;color:#14301d;border:2px solid #2f6b3a;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 14px #0006}
-.maplibregl-popup-content{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--bg);color:var(--text)}
-.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:var(--bg)}
-#map:not(.dekat-titik) .titik{display:none}
-#map:not(.dekat-titik) .titik.tetap{display:block}
-/* satu palet hutan untuk seluruh layar: pinus, lumut, krem, kayu */
-:root{--text:#f1f5e6;--on-gold:#1d1a08;color-scheme:dark;accent-color:var(--gold)}
+/* warna siang: putih bersih, hijau daun untuk pilihan, cokelat kayu untuk tombol utama */
+:root{--bg:#fff;--surface:#f6f6f3;--raise:#ecede8;--line:#1f241f1a;--text:#1f241f;--soft:#646a62;--gold:#2f5a36;--gold-hi:#2f5a36;--on-gold:#fff;--aksen:#7b4527;--aksen-hover:#63361e;--on-aksen:#fff;--warn:#a8321f;color-scheme:light;accent-color:var(--gold)}
+/* warna malam */
+html.malam{--bg:#151917;--surface:#1e2421;--raise:#2a322d;--line:#ffffff17;--text:#eef0ec;--soft:#a7ada5;--gold:#9fc79a;--gold-hi:#b9d9b4;--on-gold:#122014;--aksen:#d9a377;--aksen-hover:#e6b78f;--on-aksen:#24140a;--warn:#f0a595;color-scheme:dark}
+.malam .maplibregl-canvas{filter:brightness(.82)}
 body{background:var(--bg)}
+#panel,nav{background:var(--bg)}
+#panel{box-shadow:0 16px 40px #0003}
 #body{scrollbar-color:var(--raise) transparent}
 header,nav{border-color:var(--line)}
-.main,.main:hover:not(:disabled),.pick,.cal .pick:hover:not(:disabled){background:var(--gold);color:var(--on-gold)}
-.cal button,select,input,.stay,.bill,.wx,.room,.video{background-color:var(--surface);border-color:var(--line)}
-#back,#size,.month button,.ctrl button,#close{background:var(--raise);color:var(--text)}
-#modal{background:radial-gradient(circle at 50% 42%,#2f5f3ee6,#08150df5 75%)}
-.orbit img{border-color:#f3f6e8}.orbit button:hover img{border-color:var(--gold)}
-#tools button:hover:not(:disabled){background:var(--raise);color:var(--gold)}
-#narasi{background:#102619f0;color:var(--text)}
-.maplibregl-ctrl-group,.maplibregl-ctrl-attrib{background:#f3f6e8!important}
-.maplibregl-ctrl-attrib a{color:#14301d}
-/* palet krem: kertas hangat, hijau hutan untuk aksen, merah bata atap kabin untuk tombol */
-:root{--bg:#f7f1e6;--surface:#fffcf5;--raise:#ece3d0;--line:#3b2f1c1f;--text:#26352b;--soft:#6f7266;--gold:#2f5d43;--gold-hi:#b0532f;--on-gold:#fff8ee;--warn:#a5341c;color-scheme:light}
-#panel,nav{background:var(--bg)}
-#panel{box-shadow:0 24px 60px #1c2a1f40}
-.main,.main:hover:not(:disabled),.video span{background:#b0532f;color:#fff8ee}
-.main:hover:not(:disabled){background:#97431f}
+button:hover:not(:disabled){background:var(--raise);filter:brightness(.96)}
+.main,.main:hover:not(:disabled),.video span{background:var(--aksen);color:var(--on-aksen)}
+.main:hover:not(:disabled){background:var(--aksen-hover);filter:none}
 .pick,.cal .pick:hover:not(:disabled){background:var(--gold);color:var(--on-gold)}
-.price span,.room span,.bill .sum,.dekat a span{color:#b0532f}
-.stars{color:#d99a2b}.qty small.batas{color:#b0532f}
-.room,.wx,.bill{box-shadow:0 2px 10px #3b2f1c12}
-#tools{background:#f7f1e6f2;box-shadow:0 8px 24px #1c2a1f30}
-#tools #rute{background:#b0532f;color:#fff8ee}
-#narasi{background:#f7f1e6f5;color:var(--text)}
-.pin,.pin:hover:not(:disabled){background:#fffcf5;border-color:#b0532f;color:var(--text)}
-.pin svg{fill:#b0532f}
-.titik,.titik:hover:not(:disabled){background:#fffcf5;border-color:var(--gold);color:var(--text)}
-#modal{--text:#fff8ee;--soft:#ddd3c2;--raise:#ffffff1f;--gold:#f0c27a;color:var(--text);background:radial-gradient(circle at 50% 42%,#4a3a2ce8,#14100cf5 75%)}
-#modal .kartu.depan img{border-color:#fff8ee}
-.cal button:disabled{opacity:.45;color:var(--text);background:transparent}
-/* mode malam: hijau tua */
-html.malam{--bg:#0f2318;--surface:#183222;--raise:#254a32;--line:#d9ecc924;--text:#f1f5e6;--soft:#b9ccae;--gold:#e3b65f;--gold-hi:#efcb80;--on-gold:#1d1a08;--warn:#f0a595;color-scheme:dark}
-.malam .main,.malam .main:hover:not(:disabled),.malam .video span,.malam #tools #rute{background:#e3b65f;color:#1d1a08}
-.malam .price span,.malam .room span,.malam .bill .sum,.malam .dekat a span,.malam .qty small.batas{color:#e3b65f}
-.malam #tools,.malam #narasi{background:#0f2318f2}
-.malam .pin,.malam .pin:hover:not(:disabled){background:#0f2318;border-color:#e3b65f}
-.malam .pin svg{fill:#e3b65f}
-.malam .titik,.malam .titik:hover:not(:disabled){background:#183222;border-color:#e3b65f}
-/* beranda: judul di tengah */
+.cal button,select,input,.stay,.bill,.wx,.room,.video{background-color:var(--surface);border-color:var(--line)}
+.cal .pick{background-color:var(--gold)}
+.cal .full,.cal .full:disabled{background:#f6dcd6;color:var(--warn)}
+.malam .cal .full{background:#4a2a25}
+.cal button:disabled{opacity:.4;color:var(--text);background:transparent}
+.price span,.room span,.bill .sum,.dekat a span,.qty small.batas,.room .end{color:var(--aksen)}
+.stars{color:#d9921a}
+#back,#size,.month button{background:var(--raise);color:var(--text)}
+nav button.on,nav button.on:hover:not(:disabled){background:var(--surface);color:var(--gold)}
+#tools{background:var(--bg);box-shadow:0 6px 20px #0002}
+#tools button{font-weight:500}
+#tools button:hover:not(:disabled){background:var(--surface)}
+#tools #rute{background:var(--aksen);color:var(--on-aksen)}
+#narasi{background:var(--bg);color:var(--text)}
+.pin,.pin:hover:not(:disabled){background:var(--bg);border-color:var(--aksen);color:var(--text)}
+.pin::before{border-top-color:var(--aksen)}
+.pin svg{fill:var(--on-aksen);background:var(--aksen)}
+.titik,.titik:hover:not(:disabled){min-height:32px;margin:0;padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--text);border:1px solid var(--line);font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px #0003}
+.maplibregl-popup-content{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--bg);color:var(--text)}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:var(--bg)}
+.maplibregl-ctrl-group,.maplibregl-ctrl-attrib{background:#fff!important}
+.maplibregl-ctrl-attrib a{color:#1f241f}
+#map:not(.dekat-titik) .titik{display:none}
+#map:not(.dekat-titik) .titik.tetap{display:block}
+#modal{--text:#fff;--soft:#d5d8d2;--raise:#ffffff1f;--gold:#fff;color:var(--text);background:#101310f2}
+#modal button,#modal .ctrl button,#close{background:var(--raise);color:var(--text)}
+.orbit img,#modal .kartu.depan img{border-color:#fff}
 .intro{text-align:center}
-.pin svg{fill:#fffcf5;background:#b0532f}.malam .pin svg{fill:#0f2318;background:#e3b65f}
