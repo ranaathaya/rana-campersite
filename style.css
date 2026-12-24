@@ -307,3 +307,4 @@ html.malam{--bg:#0f2318;--surface:#183222;--raise:#254a32;--line:#d9ecc924;--tex
 .malam .titik,.malam .titik:hover:not(:disabled){background:#183222;border-color:#e3b65f}
 /* beranda: judul di tengah */
 .intro{text-align:center}
+.pin svg{fill:#fffcf5;background:#b0532f}.malam .pin svg{fill:#0f2318;background:#e3b65f}

@@ -158,11 +158,17 @@ if(window.maplibregl){
  const PUNCAK=[116.4573,-8.4111];
  const home=()=>{
   const p=$("#panel").getBoundingClientRect(),w=innerWidth,h=innerHeight,hp=w<=720;
-  const kiri=hp?0:p.right,atas=hp?64:80,bawah=hp?p.top:h-24;
-  const cam={center:[(C.lokasi[0]+PUNCAK[0])/2,(C.lokasi[1]+PUNCAK[1])/2],pitch:62,bearing:-126,padding:{left:kiri,top:atas,bottom:h-bawah,right:0}};
-  const muat=t=>{const q=map.project(t);return q.x>kiri+70&&q.x<w-70&&q.y>atas+44&&q.y<bawah-8};
-  map.stop();let zoom=13;
-  for(;zoom>9.5;zoom-=.2){map.jumpTo({...cam,zoom});if(muat(C.lokasi)&&muat(PUNCAK))break}
+  // sasaran di layar: puncak di atas, pin Rana agak ke tengah bawah
+  const x=hp?w/2:p.right+(w-p.right)*.38,yPuncak=hp?110:h*.21,yRana=hp?Math.max(p.top-22,yPuncak+120):h*.63;
+  map.stop();
+  map.jumpTo({center:[(C.lokasi[0]+PUNCAK[0])/2,(C.lokasi[1]+PUNCAK[1])/2],zoom:12,pitch:66,bearing:-126,padding:{left:0,top:0,right:0,bottom:0}});
+  for(let i=0;i<8;i++){
+   let a=map.project(C.lokasi),b=map.project(PUNCAK);
+   const z=Math.log2((yRana-yPuncak)/Math.max(a.y-b.y,20));
+   map.jumpTo({zoom:Math.min(14,Math.max(9.5,map.getZoom()+z*.7))});
+   a=map.project(C.lokasi);b=map.project(PUNCAK);
+   map.panBy([(a.x+b.x)/2-x,(a.y+b.y)/2-(yRana+yPuncak)/2],{duration:0});
+  }
  };
  map.on("load",()=>{
   const dem={type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"Terrain Tiles (AWS)"};
@@ -210,7 +216,7 @@ if(window.maplibregl){
   const jam=(new Date().getUTCHours()+8)%24;if(jam>=17||jam<6)$("#dusk").click();
  });
  $("#dusk").onclick=()=>{dusk=!dusk;tema(dusk);label();
-  map.setSky({"sky-color":dusk?"#2b3566":"#8ec5ea","horizon-color":dusk?"#ff9d5c":"#eaf4f8","fog-color":dusk?"#c9785a":"#dfe9ec","sky-horizon-blend":.6,"horizon-fog-blend":.5});
+  map.setSky({"sky-color":dusk?"#2b3566":"#8ec5ea","horizon-color":dusk?"#56688a":"#eaf4f8","fog-color":dusk?"#34465a":"#dfe9ec","sky-horizon-blend":.6,"horizon-fog-blend":.5});
   map.getCanvas().style.filter=dusk?"sepia(.35) saturate(1.3) brightness(.82)":""};
  const stopTur=()=>{if(!jeda.length)return;jeda.forEach(clearTimeout);jeda=[];adeganKe=-1;map.stop();$("#narasi").textContent="";label()};
  $("#tur").onclick=()=>{if(jeda.length)return stopTur();
