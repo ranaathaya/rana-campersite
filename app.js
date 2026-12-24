@@ -1,3 +1,8 @@
+// foto tamu: semua gambar di folder tamu; judul diambil dari nama file
+(window.TAMU||[]).filter(f=>/\.(jpe?g|png|webp)$/i.test(f)).sort((a,b)=>a.localeCompare(b,"id",{numeric:true})).forEach(f=>{
+  const n=f.replace(/\.\w+$/,"").replace(/^\d+[\s._-]*/,""),judul=!n||/^(img|dsc|whatsapp|photo)/i.test(n)?"":n;
+  window.CONFIG.galeri.push({file:"tamu/"+encodeURIComponent(f),judul:judul||"Foto tamu",judul_en:judul||"Guest photo",cerita:"",tamu:true});
+});
 const C=window.CONFIG,A=window.AVAIL,$=s=>document.querySelector(s);
 // bahasa: T("indonesia","english"); data di config.js memakai akhiran _en
 let lang="id";try{if(localStorage.getItem("lang")==="en")lang="en"}catch{}
@@ -43,13 +48,13 @@ const video=()=>C.video?`<div class="video"><button data-video aria-label="${T("
 function jarak([lat,lon]){const k=Math.PI/180,[x,y]=C.lokasi,h=Math.sin((lat-y)*k/2)**2+Math.cos(y*k)*Math.cos(lat*k)*Math.sin((lon-x)*k/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 const views={
  home:()=>`<button class="arch" data-foto="0" aria-label="${T("Lihat galeri foto","Open photo gallery")}"><img src="luar.jpg" alt="${T("Kabin kayu Rana beratap lengkung","Rana wooden cabin with a curved roof")}"></button>
- <div class="intro"><h1 lang="en">Where nature feels like home</h1><p>Sembalun Lawang, Lombok</p></div>
+ <div class="intro"><h1>Rana Campersite</h1><p>Sembalun Lawang, Lombok</p></div>
  <button class="main" data-go="cal">${T("Cek ketersediaan","Check availability")}</button>
  <a class="wx" href="${urlCuaca()}" target="_blank" rel="noopener"><div id="weather">${cuaca()}</div><em>${T("Cek di Weather.com","Check on Weather.com")} ↗</em></a>
  <h3>${T("Sekitar Rana","Nearby")}</h3><div class="links dekat">${link(`https://www.google.com/maps/dir/?api=1&origin=${C.lokasi[1]},${C.lokasi[0]}&destination=Bandara+Internasional+Lombok`,T("Bandara Lombok","Lombok Airport"),"80–90 km")}${C.dekat.map(p=>{const m=jarak(p.titik);return link(`https://www.google.com/maps/dir/?api=1&origin=${C.lokasi[1]},${C.lokasi[0]}&destination=${p.titik}`,L(p,"nama"),m<1?Math.round(m*10)*100+" m":m.toLocaleString(loc(),{maximumFractionDigits:1})+" km")}).join("")}</div>`,
  rooms:()=>`<h2>${T("Pilih penginapan","Choose your stay")}</h2><p class="note">${T("Per malam","Per night")}</p>${Object.entries(C.kamar).map(kartu).join("")}
  <h3>${T("Tambahan","Add-ons")}</h3><ul class="price">${Object.values(C.tambahan).map(t=>`<li><b>${L(t,"nama")}</b><span>${rp(t.harga)}</span><small>${L(t,"satuan")[0].toUpperCase()+L(t,"satuan").slice(1)}. ${L(t,"isi")}</small></li>`).join("")}</ul>`,
- media:()=>`<h2>${T("Galeri","Gallery")}</h2>${video()}<div class="grid">${C.galeri.map((_,i)=>thumb(i)).join("")}</div>
+ media:()=>`<h2>${T("Galeri","Gallery")}</h2>${video()}<div class="grid">${C.galeri.map((g,i)=>g.tamu?"":thumb(i)).join("")}</div>${C.galeri.some(g=>g.tamu)?`<h3>${T("Foto tamu","Guest photos")}</h3>`:""}<div class="grid">${C.galeri.map((g,i)=>g.tamu?thumb(i):"").join("")}</div>
  <div class="links">${link("https://instagram.com/ranacampersite","Instagram","@ranacampersite")}${link("https://www.tiktok.com/@ranacampersite","TikTok","@ranacampersite")}</div>`,
  ulas:()=>`<h2>${T("Ulasan tamu","Guest reviews")}</h2>
  <div class="score"><strong>${T("5,0","5.0")}</strong><div><span class="stars" role="img" aria-label="${T("Bintang lima dari lima","Five out of five stars")}">★★★★★</span>${T("10 ulasan Google","10 Google reviews")}</div></div>
@@ -76,7 +81,7 @@ $("#panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!
  if(d.day){if(!S.in||S.out||d.day<=S.in||clash(S.room,S.in,d.day)){if(full(S.room,d.day))return;S.in=d.day;S.out=""}else S.out=d.day;render()}
  if(t.id==="send"){if(!S.name.trim()||!S.out){$("#msg").textContent=T("Isi nama dan pilih tanggal masuk serta keluar dulu.","Enter your name and choose check-in and check-out dates first.");return}
   const muat=C.kamar[S.room].muat;if(muat&&jumlah(S.guests)>muat){$("#msg").textContent=T(`Maksimal ${muat} tamu untuk paket ini.`,`This package fits up to ${muat} guests.`);return}
-  const tambah=pesananTambah().map(t=>`${L(t,"nama")} × ${t.n}`).join(", ");
+  const tambah=pesananTambah().map(t=>`${L(t,"nama")} × ${t.n}${t.hitung?" "+L(t,"hitung"):""}`).join(", ");
   const nama=L(C.kamar[S.room],"nama"),total=rp(hitung().total);
   const text=T(`Halo Rana Campersite, saya ${S.name}. Mau pesan ${nama}, masuk ${tgl(S.in)}, keluar ${tgl(S.out)}, ${S.guests} tamu.${tambah?` Tambahan: ${tambah}.`:""} Perkiraan total ${total}. Apakah tersedia?`,
    `Hello Rana Campersite, my name is ${S.name}. I would like to book ${nama}, check-in ${tgl(S.in)}, check-out ${tgl(S.out)}, ${S.guests} guests.${tambah?` Add-ons: ${tambah}.`:""} Estimated total ${total}. Is it available?`);
@@ -89,9 +94,9 @@ hd.onpointerdown=e=>y0=e.clientY;
 hd.onpointerup=e=>{if(y0===null||innerWidth>720)return;const dy=e.clientY-y0;y0=null;if(Math.abs(dy)>40&&(dy<0)!==$("#panel").classList.contains("big"))$("#size").click()};
 // galeri layar penuh
 let ke=0,asal;
-const ring=$("#ring"),SUDUT=360/C.galeri.length;
-ring.innerHTML=C.galeri.map((g,i)=>`<div class="kartu" data-i="${i}" style="--a:${i*SUDUT}deg;--n:${i}"><img src="${g.file}" alt="" draggable="false"></div>`).join("");
-const putar=(tambah=0)=>ring.style.setProperty("--putar",`${-ke*SUDUT+tambah}deg`);
+const ring=$("#ring"),SUDUT=45,selisih=(j,n)=>{let d=(((j-ke)%n)+n)%n;return d>n/2?d-n:d};
+ring.innerHTML=C.galeri.map((g,i)=>`<div class="kartu" data-i="${i}" style="--n:${i%5}"><img src="${g.file}" alt="" draggable="false"></div>`).join("");
+const putar=(tambah=0)=>[...ring.children].forEach((k,j)=>{const d=selisih(j,C.galeri.length);k.style.setProperty("--a",`${d*SUDUT+tambah}deg`);k.style.visibility=Math.abs(d)>2?"hidden":"visible"});
 function galeri(){const n=C.galeri.length,i=((ke%n)+n)%n,g=C.galeri[i];putar();[...ring.children].forEach((k,j)=>{k.classList.toggle("depan",j===i);k.firstChild.alt=j===i?L(g,"judul"):""});$("#judul").textContent=L(g,"judul");$("#cerita").textContent=L(g,"cerita");$("#urut").textContent=`${i+1} / ${n}`}
 function buka(i=0){if($(".video iframe"))render(); // hentikan video di belakang galeri
  if($("#modal").hidden)asal=document.activeElement;ke=i;galeri();$("#modal").hidden=false;$("#panel").inert=$("#tools").inert=true;$("#close").focus()}
@@ -143,7 +148,7 @@ if(window.maplibregl){
   pin.setAttribute("aria-label",T("Rana Campersite, lihat dari dekat","Rana Campersite, see it up close"));
   // foto melingkar 3D di atas titik Rana
   const orbit=document.createElement("div");orbit.className="orbit";orbit.hidden=true;
-  orbit.innerHTML=`<div class="putaran">${C.galeri.map((g,i)=>`<button type="button" data-i="${i}" style="--a:${i*SUDUT}deg" aria-label="${L(g,"judul")}"><img src="${g.file}" alt="" draggable="false"></button>`).join("")}</div>`;
+  orbit.innerHTML=`<div class="putaran">${[...new Set([0,2,...C.galeri.map((g,i)=>g.tamu?i:-1).filter(i=>i>=0).slice(0,6),1,3,4,5,6,7])].slice(0,8).map((i,n)=>{const g=C.galeri[i];return `<button type="button" data-i="${i}" style="--a:${n*45}deg" aria-label="${L(g,"judul")}"><img src="${g.file}" alt="" draggable="false"></button>`}).join("")}</div>`;
   const cincin=orbit.firstChild;let sdt=0,awalX=null,asalSdt,geserJauh=0,bingkai;
   const jalan=()=>{if(awalX===null&&!matchMedia("(prefers-reduced-motion:reduce)").matches)sdt+=.15;cincin.style.setProperty("--putar",sdt+"deg");bingkai=requestAnimationFrame(jalan)};
   ["mousedown","touchstart","dblclick","wheel"].forEach(x=>orbit.addEventListener(x,e=>e.stopPropagation()));

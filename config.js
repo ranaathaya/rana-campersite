@@ -33,6 +33,8 @@ window.CONFIG={
     grill:{nama:"Paket grill",nama_en:"Grill package",harga:125000,satuan:"untuk 2 sampai 4 orang",satuan_en:"for 2 to 4 people",isi:"Ayam fillet 250 g, daging iris 250 g, sayur, bumbu, mentega, sumpit, 1 gas portable. Pesan paling lambat H-2.",isi_en:"250 g chicken fillet, 250 g sliced beef, vegetables, seasoning, butter, chopsticks, 1 portable gas. Order at least 2 days ahead."},
     masak:{nama:"Sewa alat masak",nama_en:"Cooking set rental",harga:50000,satuan:"per set",satuan_en:"per set",isi:"Kompor portable tanpa gas, grill pan, panci, spatula, japit, 2 piring, 2 mangkok, 2 gelas, 2 sendok.",isi_en:"Portable stove without gas, grill pan, pot, spatula, tongs, 2 plates, 2 bowls, 2 cups, 2 spoons."},
     meja:{nama:"Sewa meja dan kursi",nama_en:"Table and chair rental",harga:50000,satuan:"untuk 2 sampai 4 orang",satuan_en:"for 2 to 4 people",isi:""},
-    gas:{nama:"Gas portable",nama_en:"Portable gas",harga:25000,satuan:"per tabung",satuan_en:"per canister",isi:""}
+    gas:{nama:"Gas portable",nama_en:"Portable gas",harga:25000,satuan:"per tabung",satuan_en:"per canister",isi:""},
+    sepeda:{nama:"Sewa sepeda/sekuter listrik",nama_en:"Electric bike/scooter rental",harga:40000,satuan:"per jam",satuan_en:"per hour",hitung:"jam",hitung_en:"hours",isi:""},
+    trip:{nama:"Trip Bukit Telu",nama_en:"Bukit Telu trip",harga:300000,satuan:"untuk 1 sampai 7 orang",satuan_en:"for 1 to 7 people",isi:""}
   }
 };
