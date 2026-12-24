@@ -116,6 +116,10 @@ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lokasi[1]}&longitude=
  .then(r=>r.json()).then(({daily:d,current:c})=>{ramalan=d;kini=c?.temperature_2m}).catch(()=>{gagal=true}).finally(()=>{const w=$("#weather");if(w)w.innerHTML=cuaca()});
 
 // Peta 3D: OpenFreeMap (peta) + Terrain Tiles AWS (ketinggian), tanpa API key
+// malam otomatis pukul 17.00–06.00 WITA, langsung saat halaman dibuka
+const jamRana=(new Date().getUTCHours()+8)%24;
+const tema=m=>{document.documentElement.classList.toggle("malam",m);$('meta[name="theme-color"]').content=m?"#0f2318":"#f7f1e6"};
+tema(jamRana>=17||jamRana<6);
 let flat=false,dusk=false,jeda=[],adeganKe=-1;
 const adegan=()=>[[T("Puncak Rinjani, 3.726 meter","Rinjani summit, 3,726 metres"),[116.4575,-8.4114],12.8,20],[T("Lembah Sembalun","Sembalun Valley"),C.lokasi,12.5,110],["Rana Campersite",C.lokasi,16.5,220]];
 function label(){
@@ -125,7 +129,7 @@ function label(){
  set("#back",T("Kembali","Back"));set("#size",big?T("Kecilkan","Shrink"):T("Perbesar","Expand"));
  [["rooms","Kamar","Rooms"],["cal","Kalender","Calendar"],["media","Galeri","Gallery"],["ulas","Ulasan","Reviews"],["book","Reservasi","Reserve"]].forEach(([k,a,b])=>set(`nav [data-go=${k}]`,T(a,b)));
  set("#pusat",T("Ke Rana","To Rana"));set("#tur",jeda.length?T("Hentikan","Stop"):T("Tur udara","Air tour"));
- set("#tilt",flat?T("Lihat 3D","3D view"):T("Lihat 2D","2D view"));set("#dusk",dusk?T("Siang","Day"):T("Senja","Dusk"));set("#rute",T("Rute","Route"));
+ set("#tilt",flat?T("Lihat 3D","3D view"):T("Lihat 2D","2D view"));set("#dusk",document.documentElement.classList.contains("malam")?T("Siang","Day"):T("Malam","Night"));set("#rute",T("Rute","Route"));
  set("#prev",T("Sebelumnya","Previous"));set("#next",T("Berikutnya","Next"));set("#close",T("Tutup","Close"));
  aria("#tools",T("Kontrol peta","Map controls"));aria("#modal",T("Galeri Rana","Rana gallery"));
  $(".pin")?.setAttribute("aria-label",T("Rana Campersite, lihat dari dekat","Rana Campersite, see it up close"));
@@ -146,6 +150,7 @@ function hutan(map){
  try{map.addSource("warna",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14});
   map.addLayer({id:"tinggi",type:"color-relief",source:"warna",paint:{"color-relief-opacity":.85,"color-relief-color":["interpolate",["linear"],["elevation"],0,"#a9c778",900,"#8db862",1200,"#6f9f4c",1500,"#3f7d3c",2000,"#245c33",2500,"#1c4a2e",2900,"#5d6b3f",3300,"#8a7a5c",3726,"#d6cdbb"]}},lapis.find(l=>l.type==="line")?.id)}catch(e){}
 }
+$("#dusk").onclick=()=>{tema(!document.documentElement.classList.contains("malam"));label()};
 if(window.maplibregl){
  const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:C.lokasi,zoom:12.6,pitch:70,bearing:-125,maxPitch:80});
  const pad=()=>innerWidth>720?{left:408}:{bottom:innerHeight*.58};
@@ -158,9 +163,12 @@ if(window.maplibregl){
   hutan(map);
   map.setSky({"sky-color":"#7fb8e0","horizon-color":"#e8f2e4","fog-color":"#b9d1ba","sky-horizon-blend":.6,"horizon-fog-blend":.5});
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
+  // titik sekitar: hanya muncul kalau peta diperbesar
+  const atur=()=>{const dekatkan=map.getZoom()>=14;$("#map").classList.toggle("dekat-titik",dekatkan);if(!dekatkan)document.querySelectorAll(".maplibregl-popup").forEach(x=>x.remove())};
+  map.on("zoom",atur);
   // titik sekitar yang bisa diketuk
   [{nama:"Puncak Rinjani 3.726 m",nama_en:"Rinjani summit 3,726 m",titik:[-8.4111,116.4573]},...C.dekat].forEach(p=>{
-   const t=document.createElement("button");t.type="button";t.className="titik";t.textContent=L(p,"nama");
+   const t=document.createElement("button");t.type="button";t.className="titik"+(p.nama.startsWith("Puncak")?" tetap":"");setTimeout(atur);t.textContent=L(p,"nama");
    t.onclick=e=>{e.stopPropagation();stopTur();const at=[p.titik[1],p.titik[0]];
     const isi=document.createElement("div");isi.innerHTML=`<b>${L(p,"nama")}</b><a href="https://www.google.com/maps/dir/?api=1&origin=${C.lokasi[1]},${C.lokasi[0]}&destination=${p.titik}" target="_blank" rel="noopener">${T("Buka rute","Open route")} ↗</a>`;
     document.querySelectorAll(".maplibregl-popup").forEach(x=>x.remove());
@@ -190,7 +198,7 @@ if(window.maplibregl){
   home();
   const jam=(new Date().getUTCHours()+8)%24;if(jam>=17||jam<6)$("#dusk").click();
  });
- $("#dusk").onclick=()=>{dusk=!dusk;label();
+ $("#dusk").onclick=()=>{dusk=!dusk;tema(dusk);label();
   map.setSky({"sky-color":dusk?"#2b3566":"#8ec5ea","horizon-color":dusk?"#ff9d5c":"#eaf4f8","fog-color":dusk?"#c9785a":"#dfe9ec","sky-horizon-blend":.6,"horizon-fog-blend":.5});
   map.getCanvas().style.filter=dusk?"sepia(.35) saturate(1.3) brightness(.82)":""};
  const stopTur=()=>{if(!jeda.length)return;jeda.forEach(clearTimeout);jeda=[];adeganKe=-1;map.stop();$("#narasi").textContent="";label()};

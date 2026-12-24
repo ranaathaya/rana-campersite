@@ -262,3 +262,48 @@ nav{background:#0e2016}
 .titik,.titik:hover:not(:disabled){min-height:32px;margin:0;padding:4px 12px;border-radius:99px;background:#f3f6e8;color:#14301d;border:2px solid #2f6b3a;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 14px #0006}
 .maplibregl-popup-content{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--bg);color:var(--text)}
 .maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:var(--bg)}
+#map:not(.dekat-titik) .titik{display:none}
+#map:not(.dekat-titik) .titik.tetap{display:block}
+/* satu palet hutan untuk seluruh layar: pinus, lumut, krem, kayu */
+:root{--text:#f1f5e6;--on-gold:#1d1a08;color-scheme:dark;accent-color:var(--gold)}
+body{background:var(--bg)}
+#body{scrollbar-color:var(--raise) transparent}
+header,nav{border-color:var(--line)}
+.main,.main:hover:not(:disabled),.pick,.cal .pick:hover:not(:disabled){background:var(--gold);color:var(--on-gold)}
+.cal button,select,input,.stay,.bill,.wx,.room,.video{background-color:var(--surface);border-color:var(--line)}
+#back,#size,.month button,.ctrl button,#close{background:var(--raise);color:var(--text)}
+#modal{background:radial-gradient(circle at 50% 42%,#2f5f3ee6,#08150df5 75%)}
+.orbit img{border-color:#f3f6e8}.orbit button:hover img{border-color:var(--gold)}
+#tools button:hover:not(:disabled){background:var(--raise);color:var(--gold)}
+#narasi{background:#102619f0;color:var(--text)}
+.maplibregl-ctrl-group,.maplibregl-ctrl-attrib{background:#f3f6e8!important}
+.maplibregl-ctrl-attrib a{color:#14301d}
+/* palet krem: kertas hangat, hijau hutan untuk aksen, merah bata atap kabin untuk tombol */
+:root{--bg:#f7f1e6;--surface:#fffcf5;--raise:#ece3d0;--line:#3b2f1c1f;--text:#26352b;--soft:#6f7266;--gold:#2f5d43;--gold-hi:#b0532f;--on-gold:#fff8ee;--warn:#a5341c;color-scheme:light}
+#panel,nav{background:var(--bg)}
+#panel{box-shadow:0 24px 60px #1c2a1f40}
+.main,.main:hover:not(:disabled),.video span{background:#b0532f;color:#fff8ee}
+.main:hover:not(:disabled){background:#97431f}
+.pick,.cal .pick:hover:not(:disabled){background:var(--gold);color:var(--on-gold)}
+.price span,.room span,.bill .sum,.dekat a span{color:#b0532f}
+.stars{color:#d99a2b}.qty small.batas{color:#b0532f}
+.room,.wx,.bill{box-shadow:0 2px 10px #3b2f1c12}
+#tools{background:#f7f1e6f2;box-shadow:0 8px 24px #1c2a1f30}
+#tools #rute{background:#b0532f;color:#fff8ee}
+#narasi{background:#f7f1e6f5;color:var(--text)}
+.pin,.pin:hover:not(:disabled){background:#fffcf5;border-color:#b0532f;color:var(--text)}
+.pin svg{fill:#b0532f}
+.titik,.titik:hover:not(:disabled){background:#fffcf5;border-color:var(--gold);color:var(--text)}
+#modal{--text:#fff8ee;--soft:#ddd3c2;--raise:#ffffff1f;--gold:#f0c27a;color:var(--text);background:radial-gradient(circle at 50% 42%,#4a3a2ce8,#14100cf5 75%)}
+#modal .kartu.depan img{border-color:#fff8ee}
+.cal button:disabled{opacity:.45;color:var(--text);background:transparent}
+/* mode malam: hijau tua */
+html.malam{--bg:#0f2318;--surface:#183222;--raise:#254a32;--line:#d9ecc924;--text:#f1f5e6;--soft:#b9ccae;--gold:#e3b65f;--gold-hi:#efcb80;--on-gold:#1d1a08;--warn:#f0a595;color-scheme:dark}
+.malam .main,.malam .main:hover:not(:disabled),.malam .video span,.malam #tools #rute{background:#e3b65f;color:#1d1a08}
+.malam .price span,.malam .room span,.malam .bill .sum,.malam .dekat a span,.malam .qty small.batas{color:#e3b65f}
+.malam #tools,.malam #narasi{background:#0f2318f2}
+.malam .pin,.malam .pin:hover:not(:disabled){background:#0f2318;border-color:#e3b65f}
+.malam .pin svg{fill:#e3b65f}
+.malam .titik,.malam .titik:hover:not(:disabled){background:#183222;border-color:#e3b65f}
+/* beranda: judul di tengah */
+.intro{text-align:center}
