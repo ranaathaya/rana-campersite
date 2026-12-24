@@ -154,7 +154,16 @@ $("#dusk").onclick=()=>{tema(!document.documentElement.classList.contains("malam
 if(window.maplibregl){
  const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:C.lokasi,zoom:12.6,pitch:70,bearing:-125,maxPitch:80});
  const pad=()=>innerWidth>720?{left:408}:{bottom:innerHeight*.58};
- const home=()=>map.flyTo({center:C.lokasi,zoom:12.6,pitch:70,bearing:-125,padding:pad()});
+ // pandangan awal: cari zoom yang memuat pin Rana dan puncak Rinjani di area yang tidak tertutup panel
+ const PUNCAK=[116.4573,-8.4111];
+ const home=()=>{
+  const p=$("#panel").getBoundingClientRect(),w=innerWidth,h=innerHeight,hp=w<=720;
+  const kiri=hp?0:p.right,atas=hp?64:80,bawah=hp?p.top:h-24;
+  const cam={center:[(C.lokasi[0]+PUNCAK[0])/2,(C.lokasi[1]+PUNCAK[1])/2],pitch:62,bearing:-126,padding:{left:kiri,top:atas,bottom:h-bawah,right:0}};
+  const muat=t=>{const q=map.project(t);return q.x>kiri+70&&q.x<w-70&&q.y>atas+44&&q.y<bawah-8};
+  map.stop();let zoom=13;
+  for(;zoom>9.5;zoom-=.2){map.jumpTo({...cam,zoom});if(muat(C.lokasi)&&muat(PUNCAK))break}
+ };
  map.on("load",()=>{
   const dem={type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"Terrain Tiles (AWS)"};
   map.addSource("dem",dem);map.addSource("shade",dem);
@@ -175,6 +184,8 @@ if(window.maplibregl){
     new maplibregl.Popup({offset:22,closeButton:false}).setLngLat(at).setDOMContent(isi).addTo(map);
     map.flyTo({center:at,zoom:14,pitch:70,padding:pad(),duration:2500,essential:true})};
    new maplibregl.Marker({element:t,anchor:"bottom"}).setLngLat([p.titik[1],p.titik[0]]).addTo(map)});
+  let disentuh=false;["mousedown","touchstart","wheel"].forEach(x=>map.once(x,()=>disentuh=true));
+  home();map.once("idle",()=>{if(!disentuh)home()});
   const pin=document.createElement("button");pin.type="button";pin.className="pin";
   pin.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 5 3.500 11 3 22h6v-6h6v6h6C20.500 11 17 5 12 2Z"/></svg><span>Rana Campersite</span>`;
   pin.setAttribute("aria-label",T("Rana Campersite, lihat dari dekat","Rana Campersite, see it up close"));
